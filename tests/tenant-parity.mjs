@@ -117,8 +117,8 @@ for (const [file, { legal }] of Object.entries(TENANTS)) {
   if (count(text, '<div class="callout callout--logo">') !== 1 || !text.includes('<strong>Make sure the Cost Plus Drugs logo is visible in your receipt.</strong>'))
     bad('Cost Plus logo callout missing from step 4');
   else ok('Cost Plus logo callout in step 4');
-  if (!text.includes('Receipt file (PDF or photo, with the <strong>Cost Plus Drugs logo visible</strong>)')) bad('checklist receipt item missing the logo note');
-  else ok('checklist receipt item asks for the logo');
+  if (!text.includes('<span>A copy of your receipt (PDF or photo of the order confirmation email, with the <strong>Cost Plus Drugs logo visible</strong>)</span>')) bad('checklist receipt item missing');
+  else ok('checklist receipt item present');
 }
 
 console.log(`\nparity: ${fail ? fail + ' failure(s)' : 'pass'}`);
