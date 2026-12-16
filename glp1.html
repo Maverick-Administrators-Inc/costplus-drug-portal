@@ -65,11 +65,13 @@
 
   /* lettered index: A–H, never the Cost Plus numerals */
   .g-index{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;}
+  .g-index li{flex-shrink:0;}
+  .g-index a{white-space:nowrap;}
   .g-index a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:600;color:var(--text);text-decoration:none;}
   .g-index a span{font-family:var(--font-display);font-style:italic;color:var(--glp);}
   @media (hover:hover){ .g-index a:hover{border-color:var(--glp);background:var(--glp-tint);} }
 
-  .g-sec{position:relative;margin-top:22px;padding:44px 48px 46px;background:var(--paper);background-image:var(--grain);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);scroll-margin-top:84px;}
+  .g-sec{position:relative;margin-top:22px;padding:44px 48px 46px;background:var(--paper);background-image:var(--grain);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);}
   .g-ix{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:18px;color:var(--glp);padding-right:12px;margin-right:4px;border-right:1px solid color-mix(in srgb, var(--glp) 30%, var(--line));text-transform:none;letter-spacing:0;}
   .g-sec h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em;margin-bottom:12px;}
   .g-sub{color:var(--muted);font-size:16px;max-width:660px;margin:0 0 26px;}
@@ -107,7 +109,7 @@
   .g-pick-lbl span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--glp);color:#fff;font-size:10.5px;letter-spacing:0;}
   .g-hint{font-size:13.5px;color:var(--faint);margin:0 0 18px;}
 
-  .g-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;}
+  .g-calc{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:36px;align-items:start;}
   @media (max-width:900px){ .g-calc{grid-template-columns:1fr;} }
   /* the estimate prints like the portal's receipt: mono, ruled, tear-off foot */
   .g-quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-md);padding:20px 22px 22px;font-family:var(--font-mono);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;}
@@ -121,9 +123,15 @@
   .q-price .per{font-family:var(--font-ui);font-size:12px;color:var(--muted);font-style:normal;}
   .g-conds{margin:4px 0 10px;padding:8px 10px 8px 26px;background:var(--glp-tint);border-radius:6px;font-family:var(--font-ui);font-size:12px;line-height:1.5;color:var(--text);}
   .g-conds li{margin:2px 0;}
-  .q-intro{margin:10px 0;padding:10px 12px;border:1px dashed color-mix(in srgb, var(--glp) 45%, var(--line));border-radius:6px;}
-  .q-intro .q-line .v{color:var(--glp-deep);}
-  .q-intro .q-sub{font-family:var(--font-ui);font-size:12px;color:var(--muted);}
+  /* an active intro price: two columns, intro first; they stack on phones */
+  .q-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .q-col{padding:12px 12px 8px;border:1px solid var(--line);border-radius:6px;}
+  .q-col--intro{border:1.5px solid var(--glp);background:color-mix(in srgb, var(--glp) 4%, #fff);}
+  .q-col-lbl{margin:0 0 6px;font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--text);}
+  .q-col-lbl span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);}
+  .q-cols .q-price{flex-direction:column;align-items:flex-start;gap:0;}
+  .q-cols .q-price .v{font-size:28px;}
+  @media (max-width:640px){ .q-cols{grid-template-columns:1fr;} }
   .q-rule{border-top:2px solid var(--text);margin:10px 0 8px;}
   .q-plan .v{color:var(--glp-deep);}
   .q-foot{margin:14px 0 0;font-family:var(--font-ui);font-size:11.5px;color:var(--muted);line-height:1.55;}
@@ -161,6 +169,10 @@
   .g-attest input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--glp);}
   .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border:0;border-radius:12px;font-family:var(--font-ui);font-size:15px;font-weight:700;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(160deg,var(--glp) 0%, var(--glp-deep) 100%);box-shadow:0 8px 20px -8px rgba(19,78,74,.6);margin-top:14px;}
   .btn:disabled{cursor:not-allowed;background:#C9D0DC;color:#5B6880;box-shadow:none;}
+  .g-jump{display:inline-flex;align-items:center;gap:8px;margin:22px 18px 0 0;padding:12px 20px;border-radius:12px;background:var(--glp-light);color:var(--ink-3);font-weight:700;font-size:15px;text-decoration:none;}
+  @media (hover:hover){ .g-jump:hover{background:#A9DFD6;} }
+  .g-field-msg{margin:6px 0 0;font-size:13px;color:#B42318;font-weight:600;}
+  .g-field input[aria-invalid="true"]{border-color:#B42318;}
   .g-summary{margin-top:16px;padding:18px 20px;border-radius:10px;background:var(--paper);border:1.5px solid var(--glp);font-size:17px;line-height:1.6;}
   .g-summary strong{font-family:var(--font-mono);}
   .g-pending{margin:12px 0 0;font-size:12.5px;color:var(--muted);max-width:720px;}
@@ -198,8 +210,19 @@
   .test-env{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:9px 16px;background:repeating-linear-gradient(135deg,#7A1F1F 0 14px,#872424 14px 28px);color:#fff;font-size:13px;line-height:1.4;text-align:center;box-shadow:0 -4px 14px rgba(10,19,34,.25);}
   .te-badge{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#7A1F1F;border-radius:3px;padding:3px 8px;}
   html.is-test-env body{padding-bottom:72px;}
+  .te-short{display:none;}
+  /* phones: one short line, still always on screen */
+  @media (max-width:640px){
+    .test-env{flex-wrap:nowrap;white-space:nowrap;gap:8px;padding:7px 10px;font-size:12px;}
+    .te-badge{font-size:10px;letter-spacing:.08em;padding:2px 6px;}
+    .te-long{display:none;}
+    .te-short{display:inline;overflow:hidden;text-overflow:ellipsis;}
+    html.is-test-env body{padding-bottom:44px;}
+  }
 
   @media (max-width:760px){
+    .g-index{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+    .g-index::-webkit-scrollbar{display:none;}
     .topbar-inner{padding:14px 16px;gap:12px;}
     .brand img{height:22px;}
     .crumb{letter-spacing:.1em;}
@@ -216,7 +239,7 @@
   <symbol id="glp-pen" viewBox="0 0 24 24"><path d="M16 3l5 5-11 11-5-5z"/><path d="M19.5 4.5l2-2"/><path d="M9 10l5 5"/><path d="M13.5 6.5l2 2"/><path d="M6.5 17.5L3 21"/></symbol>
 </defs></svg>
 
-<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span></div>
+<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span class="te-long"><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span><span class="te-short">Made-up data, nothing is sent.</span></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -249,7 +272,8 @@
       <p class="eyebrow"><svg aria-hidden="true"><use href="#glp-pen"/></svg>Alkeme Rx Redirect &middot; Separate program</p>
       <h1 id="gTitle">GLP-1 Program</h1>
       <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer at its self-pay price, and your plan pays for it.</p>
-      <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus, and they have their own claim. Bring your GLP-1 questions here, not to the Cost Plus drug lookup.</span></div>
+      <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus, and they have their own claim. Use this page for GLP-1 medications. The Cost Plus drug lookup doesn&rsquo;t include them.</span></div>
+      <a class="g-jump" id="gJump" href="#g-price">Price my medication &darr;</a>
       <a class="g-back" id="gBack" href="index.html">&larr; Back to your member portal</a>
     </section>
 
@@ -334,7 +358,7 @@
             <div class="g-field"><label for="cDose">Dose</label><select id="cDose"></select></div>
             <div class="g-field"><label for="cDate">Purchase date</label><input id="cDate" type="date" autocomplete="off" /></div>
             <div class="g-field"><label for="cOrder">Order number</label><input id="cOrder" type="text" autocomplete="off" /></div>
-            <div class="g-field"><label for="cPaid">Amount paid</label><div class="g-money"><span aria-hidden="true">$</span><input id="cPaid" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" /></div></div>
+            <div class="g-field"><label for="cPaid">Amount paid</label><div class="g-money"><span aria-hidden="true">$</span><input id="cPaid" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="cPaidMsg" /></div><p class="g-field-msg" id="cPaidMsg" role="alert" hidden>Enter the amount you paid as a number above zero, for example 449.00.</p></div>
             <div class="g-field"><label for="cReceipt">Order confirmation or receipt</label><input id="cReceipt" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
             <div class="g-field"><label for="cRx">Prescription (or prescription-received confirmation)</label><input id="cRx" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
           </div>
@@ -368,7 +392,7 @@
       <details class="g-faq"><summary>Can I use my insurance at the manufacturer&rsquo;s checkout?</summary><p>No. Buy as a self-pay (cash) patient. The manufacturer&rsquo;s self-pay price can&rsquo;t be combined with insurance, and you confirm this when you submit your claim.</p></details>
       <details class="g-faq"><summary>Who can&rsquo;t use this program?</summary><p>Members covered by Medicare, Medicaid or TRICARE, because the manufacturers&rsquo; self-pay programs exclude them. Members on a high-deductible health plan can use it once they&rsquo;ve met their plan&rsquo;s deductible.</p></details>
       <details class="g-faq"><summary>Are the prices on this page guaranteed?</summary><p>No. They are estimates, checked by hand on the manufacturers&rsquo; websites. The manufacturer&rsquo;s checkout price always governs, and every price is shown with the conditions that apply to it.</p></details>
-      <details class="g-faq"><summary>Is there anything paid on top of my share?</summary><p>No. GLP-1 fills are paid back at your plan&rsquo;s share of the price, with no extra payment on top.</p></details>
+      <details class="g-faq"><summary>Do GLP-1 fills earn a Savings Reward?</summary><p>No. GLP-1 medications are a separate program and don&rsquo;t earn the Cost Plus Savings Reward.</p></details>
       <details class="g-faq"><summary>When will I be paid?</summary><p>Maverick reviews each claim and pays in the weekly payment run, by ACH direct deposit, check or Tremendous.</p></details>
       <p class="g-contact">Questions about the GLP-1 Program? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</p>
     </section>
@@ -436,7 +460,7 @@
                   (typeof c.fills_per_year === 'number' ? ' Up to ' + c.fills_per_year + ' fills a year.' : '') + '</li>';
         }
       });
-      what += '<li>GLP-1 fills are paid back at your plan&rsquo;s share of the price, with no extra payment on top.</li>';
+      what += '<li><strong>No Savings Reward on GLP-1 fills.</strong> Your plan pays its share of the price, and nothing is paid on top.</li>';
       el('whatList').innerHTML = what;
 
       // C. what's covered (regular_plan shows the information card, no prices)
@@ -458,7 +482,7 @@
       // Sections that only make sense when something is bought from the
       // manufacturer leave the page entirely otherwise.
       var drop = [];
-      if(!records.length) drop.push('g-price', 'g-order', 'g-paid', 'g-refill');
+      if(!records.length){ drop.push('g-price', 'g-order', 'g-paid', 'g-refill'); el('gJump').remove(); }
       else {
         renderCalc(records, indOf, catalog, today);
         renderOrder(records);
@@ -509,28 +533,38 @@
         chips(pickDose, sel.rec.doses.map(function(d){ return { key: d.dose, html: esc(d.dose) }; }), sel.dose, function(d){ sel.dose = d; draw(); });
         printQuote();
       }
-      function conds(list){ return list && list.length ? '<ul class="g-conds">' + list.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : ''; }
+      function conds(list){ return list && list.length ? '<ul class="g-conds">' + list.map(function(c){ return '<li>' + esc(G.humanDates(c)) + '</li>'; }).join('') + '</ul>' : ''; }
+      // one price column: the price with its conditions right under it, then
+      // the member's share and what the plan pays at that price
+      function column(o){
+        return '<div class="q-col' + (o.cls ? ' ' + o.cls : '') + '">' +
+          (o.label ? '<p class="q-col-lbl">' + o.label + (o.sub ? '<span>' + o.sub + '</span>' : '') + '</p>' : '') +
+          '<div class="q-line q-price"><span>Estimated price <span class="per">a month</span></span><span class="v" ' + o.attr + '>' + money(o.price) + '</span></div>' +
+          conds(o.conditions) + '<div class="q-rule"></div>' +
+          '<div class="q-line"><span>' + o.shareLbl + '</span><span class="v" data-role="' + o.role + 'share">' + money(o.share) + '</span></div>' +
+          '<div class="q-line q-plan"><span>Your plan pays</span><span class="v" data-role="' + o.role + 'plan">' + money(o.plan) + '</span></div></div>';
+      }
       function printQuote(){
         var ind = indOf(sel.rec);
         var q = G.quote(sel.rec, sel.dose, ind, today);
         out.classList.remove('empty');
         if(!q.eligible){ out.innerHTML = '<div class="q-head">Estimate</div><p>' + esc(q.reasons.join(' ')) + '</p>'; return; }
         var cs = ind.cost_share || { type: 'none' };
-        var shareLbl = 'Your share' + (cs.type === 'percent' ? ' (' + (Math.round(cs.rate * 1000) / 10) + '%)' : '');
+        var shareLbl = cs.type === 'percent' ? 'Your share (' + (Math.round(cs.rate * 1000) / 10) + '%)' : cs.type === 'none' ? 'Your share (none)' : 'Your share';
         var h = '<div class="q-head">Estimate &middot; ' + esc(G.INDICATION_LABELS[sel.rec.indication_key]) + '</div>';
         h += '<div class="q-drug">' + esc(q.drug) + ' ' + esc(q.dose) + '</div><div class="q-form">' + esc(q.form) + ' &middot; ' + esc(G.SOURCE_LABELS[sel.rec.source]) + '</div>';
-        h += '<div class="q-line q-price"><span>Estimated price <span class="per">a month</span></span><span class="v" data-price>' + money(q.drug_cost) + '</span></div>';
-        h += conds(q.conditions);
+        var regular = { attr: 'data-price', price: q.drug_cost, conditions: q.conditions, share: q.member_share, plan: q.plan_pays, role: '', shareLbl: shareLbl };
         if(q.intro){
-          h += '<div class="q-intro"><div class="q-line"><span>Introductory price, until ' + esc(G.fmtDate(q.intro.ends)) + '</span><span class="v" data-intro-price>' + money(q.intro.price) + '</span></div>' +
-               conds(q.intro.conditions) +
-               '<div class="q-sub">At the introductory price: your share ' + money(q.intro.member_share) + ', your plan pays ' + money(q.intro.plan_pays) + '.</div></div>';
-        }
-        h += '<div class="q-rule"></div>';
-        h += '<div class="q-line"><span>' + shareLbl + '</span><span class="v" data-role="share">' + money(q.member_share) + '</span></div>';
-        h += '<div class="q-line q-plan"><span>Your plan pays</span><span class="v" data-role="plan">' + money(q.plan_pays) + '</span></div>';
-        h += '<p class="q-foot">' + esc(catalog.disclaimer || 'Estimated price. The manufacturer’s checkout price always governs.') +
-             (G.isISODate(catalog.effective_date) ? ' Prices checked ' + esc(G.fmtDate(catalog.effective_date)) + '.' : '') +
+          // while the intro price runs it is what a new patient pays first, so it leads
+          regular.label = 'After that';
+          h += '<div class="q-cols">' + column({ cls: 'q-col--intro', label: 'First 2 fills (new patients)', sub: 'Until ' + esc(G.fmtDate(q.intro.ends)),
+                 attr: 'data-intro-price', price: q.intro.price, conditions: q.intro.conditions, share: q.intro.member_share, plan: q.intro.plan_pays, role: 'intro-', shareLbl: shareLbl }) +
+               column(regular) + '</div>';
+        } else h += column(regular);
+        // the price file's disclaimer carries the review date; add it only if it doesn't
+        var foot = catalog.disclaimer || 'Estimated price. The manufacturer’s checkout price always governs.';
+        if(G.isISODate(catalog.effective_date) && foot.indexOf(catalog.effective_date) === -1) foot += ' Prices checked ' + catalog.effective_date + '.';
+        h += '<p class="q-foot">' + esc(G.humanDates(foot)) +
              (sel.rec.source_url ? ' <a href="' + esc(sel.rec.source_url) + '" target="_blank" rel="noopener">Confirm on ' + esc(G.SOURCE_LABELS[sel.rec.source]) + ' &#8599;</a>' : '') + '</p>';
         out.innerHTML = h;
       }
@@ -580,9 +614,19 @@
         var r = rec();
         cDose.innerHTML = r ? r.doses.map(function(d){ return '<option>' + esc(d.dose) + '</option>'; }).join('') : '<option value="">Choose a medication first</option>';
       }
-      function paid(){ var v = parseFloat(String(cPaid.value).replace(/[^0-9.]/g, '')); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : null; }
+      // a plain positive amount ("449", "449.00", "$1,049.50"); zero, negative
+      // or anything that isn't a number is rejected with a message
+      function paid(){
+        var raw = String(cPaid.value).trim().replace(/^\$\s*/, '').replace(/,/g, '');
+        if(!/^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(raw)) return null;
+        var v = +raw;
+        return v > 0 ? Math.round(v * 100) / 100 : null;
+      }
       function update(){
         cSummary.hidden = true;
+        var bad = cPaid.value.trim() !== '' && paid() === null;
+        el('cPaidMsg').hidden = !bad;
+        if(bad) cPaid.setAttribute('aria-invalid', 'true'); else cPaid.removeAttribute('aria-invalid');
         cPreview.disabled = !(rec() && cDose.value && paid() !== null && cAttest.checked);
       }
       fillDoses();
@@ -619,8 +663,10 @@
         return '<p class="g-sub" data-refill-drug="' + esc(x.drug) + '">For <strong>' + esc(x.drug) + ' ' + esc(doses) + '</strong>, the lower price applies only if you refill within ' + x.days + ' days of your last fill. Missing that window moves you to a higher price.</p>';
       }).join('');
       var days = list[0].days, input = el('lastFill'), outp = el('refillOut');
+      input.max = G.todayISO();
       input.addEventListener('change', function(){
         if(!G.isISODate(input.value)){ outp.textContent = 'Enter the date of your last fill to see your refill deadline. Nothing is saved.'; return; }
+        if(input.value > G.todayISO()){ outp.textContent = 'That date is in the future. Enter the date of your last fill.'; return; }
         var due = G.addDays(input.value, days), left = G.daysBetween(G.todayISO(), due);
         outp.innerHTML = left >= 0
           ? 'Order your next fill by <strong>' + esc(G.fmtDate(due)) + '</strong>. That&rsquo;s ' + left + ' day' + (left === 1 ? '' : 's') + ' from today.'
@@ -646,7 +692,7 @@
         box.className = 'g-result';
         if(why.length){
           box.classList.add('no');
-          box.innerHTML = '<strong>You can&rsquo;t use the GLP-1 Program right now</strong><ul>' + why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul><p>' + CONTACT + '</p>';
+          box.innerHTML = '<strong>You can&rsquo;t use the GLP-1 Program</strong><ul>' + why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul><p>' + CONTACT + '</p>';
         } else if(answered && hdhp === 'unsure'){
           box.innerHTML = '<strong>Check your plan type first</strong>Your plan materials say whether you&rsquo;re on a high-deductible health plan, or we can tell you.' + CONTACT;
         } else if(answered){

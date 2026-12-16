@@ -37,7 +37,12 @@
   function parseISO(s){ var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(iso, n){ var d = parseISO(iso); d.setDate(d.getDate() + n); return todayISO(d); }
   function daysBetween(fromISO, toISO){ return Math.round((parseISO(toISO) - parseISO(fromISO)) / 864e5); }
-  function fmtDate(iso){ return parseISO(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
+  // Member-facing dates read "Dec 31, 2026", never ISO.
+  function fmtDate(iso){ return parseISO(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  // Rewrites any ISO date inside a sentence ("Rx written by 2026-12-31") the same way.
+  function humanDates(text){
+    return String(text).replace(/\b\d{4}-\d{2}-\d{2}\b/g, function(d){ return isISODate(d) ? fmtDate(d) : d; });
+  }
 
   // A tenant page's slug is its file name: ".../example-group.html" -> "example-group".
   function slugFromPath(pathname){
@@ -185,7 +190,7 @@
 
   var GLP1 = {
     TEST_SLUG: TEST_SLUG, LEVELS: LEVELS, INDICATION_LABELS: INDICATION_LABELS, SOURCE_LABELS: SOURCE_LABELS,
-    todayISO: todayISO, isISODate: isISODate, addDays: addDays, daysBetween: daysBetween, fmtDate: fmtDate,
+    todayISO: todayISO, isISODate: isISODate, addDays: addDays, daysBetween: daysBetween, fmtDate: fmtDate, humanDates: humanDates,
     slugFromPath: slugFromPath, offeredIndications: offeredIndications, liveGroup: liveGroup, scopeText: scopeText,
     drugsFor: drugsFor, allDrugsFor: allDrugsFor, price: price, quote: quote, claim: claim, introActive: introActive,
     refillDays: refillDays, shareText: shareText, money: money, memberConditions: memberConditions

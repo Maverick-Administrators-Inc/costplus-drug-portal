@@ -39,6 +39,10 @@ const money = (cents) => '$' + (cents / 100).toFixed(2);
 // price file for reviewers but must never reach members.
 const MONTH_NOTE = /one month\s*=\s*not stated/i;
 const shown = (list) => (list || []).filter((c) => !MONTH_NOTE.test(c));
+// Member-facing dates read "Dec 31, 2026": written out here independently of glp1.js.
+const human = (t) => String(t).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m, y, mo, d) => new Date(+y, +mo - 1, +d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }));
+const memberConds = (list) => shown(list).map(human);
+const ISO_DATE = /\b\d{4}-\d{2}-\d{2}\b/;
 
 // Independent oracle for the cost-share rules (spec 4.3), in whole cents.
 function oracle(price, cs) {
@@ -245,6 +249,7 @@ for (const [mode, urlOf] of [['http', (s) => `${BASE}/${s}.html`], ['file://', (
     ok(st.glp1Shown === 3, `GLP-1 sidebar card, welcome card and drug-search pointer show (${st.glp1Shown} of 3)`);
     ok(st.links.every((h) => h === `glp1.html?co=${TEST_SLUG}`), `every GLP-1 link goes to glp1.html?co=${TEST_SLUG}`);
     ok(st.scopes.join('|') === 'Diabetes and weight management|diabetes or weight management|diabetes or weight management', `the cards name the program's scope from config (${st.scopes.join(' / ')})`);
+    ok((await page.innerText('.a-glp1 .ag-note')).trim() === 'No Savings Reward on GLP-1 fills.', 'the GLP-1 welcome card says "No Savings Reward on GLP-1 fills."');
     const inList = await page.evaluate(() => !!document.querySelector('#sbNav [data-glp1], .wayfinder [data-glp1]') || document.querySelectorAll('#sbNav .sb-item').length !== 5);
     ok(!inList, 'the GLP-1 link is outside the five numbered sections (sidebar and mobile bar keep exactly 01-05)');
   } else {
@@ -357,6 +362,7 @@ const chipNames = (page) => page.$$eval('#pickDrug .chip', (b) => b.map((x) => x
   s = await snapshot(v.page);
   const parts = await v.page.evaluate(() => ({ info: !!document.querySelector('.g-card.g-info[data-indication="diabetes"]'), calc: !!document.getElementById('g-price'), claim: !!document.getElementById('claimDemo'), order: !!document.getElementById('g-order') }));
   ok(s.program && parts.info && !parts.calc && !parts.claim && !parts.order, 'a regular_plan indication shows the information card, with no price calculator, ordering steps or claim flow');
+  ok(!(await v.page.$('#gJump')), 'no "Price my medication" button when there is nothing to price');
   ok(!/\$\d/.test(s.text) && s.text.includes(FAKE['zz-regular'].diabetes.note), 'the information card shows the group’s note and no prices');
   await v.ctx.close();
 
@@ -388,20 +394,30 @@ async function checkAllDoses(page, when) {
           const intro = document.querySelector('#quote [data-intro-price]');
           const introNext = intro && intro.closest('.q-line').nextElementSibling;
           const li = (ul) => (ul && ul.matches('ul.g-conds') ? [...ul.children].map((x) => x.textContent) : null);
-          return { price: price && price.textContent, conds: li(next), share: document.querySelector('#quote [data-role="share"]').textContent,
-                   plan: document.querySelector('#quote [data-role="plan"]').textContent, intro: intro && intro.textContent,
-                   introConds: li(introNext), text: document.getElementById('quote').innerText };
+          const t = (sel) => { const e = document.querySelector(sel); return e && e.textContent; };
+          const cols = [...document.querySelectorAll('#quote .q-cols > .q-col')];
+          return { price: price && price.textContent, conds: li(next), share: t('#quote [data-role="share"]'), plan: t('#quote [data-role="plan"]'),
+                   intro: intro && intro.textContent, introConds: li(introNext), introShare: t('#quote [data-role="intro-share"]'), introPlan: t('#quote [data-role="intro-plan"]'),
+                   cols: cols.length, firstIsIntro: !!(cols[0] && cols[0].querySelector('[data-intro-price]')),
+                   labels: cols.map((c) => (c.querySelector('.q-col-lbl') || {}).innerText || ''), text: document.getElementById('quote').innerText };
         });
         n++;
         const where = `${rec.drug} ${rec.form} ${d.dose}`;
         if (q.price !== money(o.cost)) issues.push(`${where}: price ${q.price}`);
-        if (JSON.stringify(q.conds) !== JSON.stringify(shown(d.conditions))) issues.push(`${where}: conditions not next to the price`);
+        if (JSON.stringify(q.conds) !== JSON.stringify(memberConds(d.conditions))) issues.push(`${where}: conditions not next to the price`);
+        if (ISO_DATE.test(q.text)) issues.push(`${where}: an ISO date is shown`);
         if (/not stated on page/i.test(q.text)) issues.push(`${where}: "Not stated on page" shown to members`);
         if (q.share !== money(o.share) || q.plan !== money(o.plan)) issues.push(`${where}: share/plan ${q.share}/${q.plan}`);
         const introOn = d.intro_price !== undefined && when <= d.intro_ends;
-        if (introOn && (q.intro !== money(Math.round(d.intro_price * 100)) || JSON.stringify(q.introConds) !== JSON.stringify(shown(d.intro_conditions)) || !q.text.includes('December 31, 2026')))
-          issues.push(`${where}: intro price, its conditions or end date missing`);
-        if (!introOn && (q.intro || (d.intro_conditions || []).some((c) => q.text.includes(c)))) issues.push(`${where}: intro shown after it ended`);
+        if (introOn) {
+          const io = oracle(d.intro_price, cs);
+          if (q.intro !== money(io.cost) || JSON.stringify(q.introConds) !== JSON.stringify(memberConds(d.intro_conditions)) || !q.text.includes('Dec 31, 2026'))
+            issues.push(`${where}: intro price, its conditions or end date missing`);
+          if (q.introShare !== money(io.share) || q.introPlan !== money(io.plan)) issues.push(`${where}: intro share/plan ${q.introShare}/${q.introPlan}`);
+          if (q.cols !== 2 || !q.firstIsIntro || !/^First 2 fills \(new patients\)/.test(q.labels[0]) || !/^After that/.test(q.labels[1]))
+            issues.push(`${where}: intro card is not two columns, intro first (${q.cols} columns: ${q.labels.join(' | ')})`);
+        }
+        if (!introOn && (q.intro || q.cols !== 0 || memberConds(d.intro_conditions).some((c) => q.text.includes(c)))) issues.push(`${where}: intro shown after it ended`);
       }
     }
   }
@@ -417,14 +433,30 @@ async function checkAllDoses(page, when) {
   const z = await v.page.evaluate(() => [...document.querySelectorAll('#quote [data-price], #quote [data-role]')].map((x) => x.textContent).join(' '));
   ok(z === '$449.00 $134.70 $314.30', `Zepbound 10 mg: $449.00, your share $134.70, plan pays $314.30 (${z})`);
   let r = await checkAllDoses(v.page, '2026-12-16');
-  ok(r.issues.length === 0, `every dose (${r.n}): price, its conditions right under it, share and plan pay; intro price with its conditions and end date${r.issues.length ? ' — ' + r.issues.slice(0, 4).join('; ') : ''}`);
+  ok(r.issues.length === 0, `every dose (${r.n}): price, its conditions right under it (human dates), share and plan pay; an active intro gets its own first column with its conditions, end date, share and plan${r.issues.length ? ' — ' + r.issues.slice(0, 4).join('; ') : ''}`);
   const noted = catalog.drugs.flatMap((x) => x.doses.filter((d) => d.conditions.some((c) => MONTH_NOTE.test(c))).map((d) => `${x.drug} ${d.dose}`));
   const rendered = /not stated on page/i.test(await v.page.evaluate(() => document.body.innerHTML));
   ok(noted.length > 0 && !rendered && !r.issues.some((i) => i.includes('Not stated')), `"One month = Not stated on page" never renders (${noted.length} doses carry it in the price file; checked after visiting every dose)`);
   await v.ctx.close();
   v = await glp1Page(TEST_SLUG, { when: new Date('2027-01-01T08:00:00') });
   r = await checkAllDoses(v.page, '2027-01-01');
-  ok(r.issues.length === 0, `on Jan 1, 2027 every intro price and its conditions are gone (${r.n} doses)${r.issues.length ? ' — ' + r.issues.slice(0, 4).join('; ') : ''}`);
+  ok(r.issues.length === 0, `on Jan 1, 2027 every intro price and its conditions are gone and the card is back to one column (${r.n} doses)${r.issues.length ? ' — ' + r.issues.slice(0, 4).join('; ') : ''}`);
+  await v.ctx.close();
+
+  console.log('\n[calc] the intro card, dates, labels');
+  v = await glp1Page(TEST_SLUG);
+  const card = async (drug, dose) => {
+    await v.page.locator('#pickDrug .chip', { hasText: drug }).first().click();
+    await v.page.locator('#pickDose .chip', { hasText: new RegExp('^' + dose.replace('.', '\\.') + '$') }).click();
+    return v.page.evaluate(() => ({ cols: [...document.querySelectorAll('#quote .q-cols > .q-col')].map((c) => c.innerText.replace(/\s+/g, ' ')), text: document.getElementById('quote').innerText, foot: document.querySelector('#quote .q-foot').innerText }));
+  };
+  let c = await card('Wegovy pen', '0.25 mg');
+  ok(c.cols.length === 2 && /^First 2 fills \(new patients\) Until Dec 31, 2026 .*\$199\.00.*Your share \(30%\) \$59\.70 Your plan pays \$139\.30/.test(c.cols[0]) && /^After that .*\$349\.00.*Your share \(30%\) \$104\.70 Your plan pays \$244\.30/.test(c.cols[1]),
+     'Wegovy pen 0.25 mg while the intro runs: "First 2 fills (new patients)" $199.00 / $59.70 / $139.30, then "After that" $349.00 / $104.70 / $244.30');
+  ok(!ISO_DATE.test(c.text) && /Rx written by Dec 31, 2026/.test(c.text), 'dates in conditions read "Dec 31, 2026", never ISO');
+  ok((c.foot.match(/Dec 16, 2026/g) || []).length === 1 && (c.foot.match(/checked/gi) || []).length === 1, `the prices-checked date shows once ("${c.foot.split('.')[0]}…")`);
+  c = await card('Mounjaro', '5 mg');
+  ok(/Your share \(none\)\s*\$0\.00/.test(c.text) && c.cols.length === 0, 'a group with no member share labels it "Your share (none)"');
   await v.ctx.close();
 }
 
@@ -460,6 +492,15 @@ async function checkAllDoses(page, when) {
   await page.fill('#cPaid', '499');
   await page.click('#cPreview');
   ok((await page.innerText('#cSummary')).startsWith('You paid $499.00. Your share is $0.00. We will reimburse $499.00.'), 'a diabetes drug (no cost share) reimburses in full');
+  const rejected = [];
+  for (const bad of ['0', '0.00', '-5', '-449.00', 'abc', '12abc', '4.4.9']) {
+    await page.fill('#cPaid', bad);
+    const st = await page.evaluate(() => ({ off: document.getElementById('cPreview').disabled, msg: !document.getElementById('cPaidMsg').hidden, inv: document.getElementById('cPaid').getAttribute('aria-invalid') }));
+    if (!(st.off && st.msg && st.inv === 'true')) rejected.push(bad);
+  }
+  ok(rejected.length === 0 && /number above zero/.test(await page.textContent('#cPaidMsg')), `zero, negative and non-numbers are rejected with a plain message${rejected.length ? ' — accepted: ' + rejected.join(', ') : ''}`);
+  await page.fill('#cPaid', '$1,049.50');
+  ok(await page.isEnabled('#cPreview') && await page.isHidden('#cPaidMsg'), 'a normal amount ("$1,049.50") is accepted and the message clears');
   ok(await page.isDisabled('#cSubmit') && /demo only, nothing is sent/i.test(await page.innerText('#cSubmit')), 'Submit is disabled and labelled "demo only, nothing is sent"');
   ok(await page.isDisabled('#cReceipt') && await page.isDisabled('#cRx'), 'receipt and prescription uploads are disabled (no files collected)');
   ok(await page.isVisible('#cRule') && /pending confirmation/i.test(await page.innerText('#cRule')), 'the share rule is marked as pending confirmation');
@@ -492,13 +533,29 @@ async function checkAllDoses(page, when) {
   await page.fill('#lastFill', '2026-12-15');
   await page.dispatchEvent('#lastFill', 'change');
   t = await page.innerText('#refillOut');
-  ok(/January 29, 2027/.test(t) && /44 days/.test(t), `last fill Dec 15 -> "${t.trim()}"`);
+  ok(/Jan 29, 2027/.test(t) && /44 days/.test(t), `last fill Dec 15 -> "${t.trim()}"`);
+  await page.fill('#lastFill', '2026-12-17');
+  await page.dispatchEvent('#lastFill', 'change');
+  t = await page.innerText('#refillOut');
+  ok(/in the future/.test(t) && !/Order your next fill/.test(t) && await page.getAttribute('#lastFill', 'max') === '2026-12-16', `a fill date in the future is rejected ("${t.trim()}")`);
 
   for (const d of await page.$$('details.g-faq')) await d.evaluate((x) => { x.open = true; });
   await page.locator('#pickDrug .chip').first().click();
   const all = await page.evaluate(() => document.getElementById('gProgram').innerText);
-  const banned = all.match(/savings reward|redirect participation|reward|\b10\s?%|\$50\b|weight[\s-]*loss/gi);
-  ok(!banned, `no Savings Reward text or widget and no "weight loss" anywhere in the GLP-1 section${banned ? ' — found: ' + banned.join(', ') : ''}`);
+  // The only reward wording allowed in the GLP-1 section is the plain "no":
+  const NO_REWARD = ['No Savings Reward on GLP-1 fills.', 'Do GLP-1 fills earn a Savings Reward?', "No. GLP-1 medications are a separate program and don't earn the Cost Plus Savings Reward."];
+  const flat = all.replace(/’/g, "'");
+  ok(NO_REWARD.every((x) => flat.includes(x)), 'section A says "No Savings Reward on GLP-1 fills." and the FAQ answers "Do GLP-1 fills earn a Savings Reward?" with a plain no');
+  const banned = NO_REWARD.reduce((t, x) => t.split(x).join(' '), flat).match(/savings reward|redirect participation|reward|\b10\s?%|\$50\b|up to \$|weight[\s-]*loss/gi);
+  const widget = await page.evaluate(() => !!document.querySelector('#gProgram [data-role="reward"], #gProgram .r-cap, #gProgram .r-stamp, #gProgram .paystub, #gProgram [class*="reward"]'));
+  ok(!banned && !widget, `beyond that "no", no reward amount, percent, text or widget and no "weight loss" anywhere in the GLP-1 section${banned ? ' — found: ' + banned.join(', ') : ''}${widget ? ' — reward widget found' : ''}`);
+
+  const jump = await page.getAttribute('#gJump', 'href');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#gJump');
+  await page.waitForTimeout(700);
+  const top = await page.evaluate(() => document.getElementById('g-price').getBoundingClientRect().top);
+  ok(jump === '#g-price' && /Price my medication/.test(await page.innerText('#gJump')) && top > -5 && top < 160, `the "Price my medication" button jumps to the price section (section top at ${Math.round(top)}px)`);
   // Every dollar amount shown is a catalog price, one named in a price's own
   // conditions, or a member share / plan-pays figure derived from them, so no
   // other charge can appear.
@@ -514,6 +571,32 @@ async function checkAllDoses(page, when) {
   ok(/self-pay/i.test(all) && /can.t be combined with insurance/i.test(all), 'the page says to pay self-pay, not through insurance');
   ok(await page.$('meta[name="robots"][content*="noindex"]') !== null, 'glp1.html asks search engines not to index it');
   await v.ctx.close();
+}
+
+// ---------------------------------------------------------------- [phone]
+{
+  console.log('\n[phone] 390 px');
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } });
+  await page.clock.setFixedTime(TODAY);
+  const banner = () => page.evaluate(() => {
+    const b = document.getElementById('testEnv'), s = b.querySelector('.te-short'), l = b.querySelector('.te-long');
+    const r = b.getBoundingClientRect();
+    return { visible: !b.hidden && r.height > 0 && r.bottom <= innerHeight + 1, height: Math.round(r.height), lines: s.getClientRects().length,
+             fits: s.scrollWidth <= s.clientWidth + 1, longHidden: getComputedStyle(l).display === 'none', text: b.innerText.replace(/\s+/g, ' ').trim() };
+  });
+  for (const url of [`${BASE}/${TEST_SLUG}.html`, `${BASE}/glp1.html?co=${TEST_SLUG}`]) {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(150);
+    const b = await banner();
+    ok(b.visible && b.lines === 1 && b.height <= 40 && b.fits && b.longHidden, `${url.split('/').pop()}: the test banner is one short line on screen (${b.height}px: "${b.text}")`);
+  }
+  const chips = await page.evaluate(() => { const ul = document.getElementById('gIndex'); const tops = new Set([...ul.children].map((li) => li.offsetTop)); return { rows: tops.size, scrolls: ul.scrollWidth > ul.clientWidth, n: ul.children.length }; });
+  ok(chips.rows === 1 && chips.scrolls, `the ${chips.n} section chips sit in one scrolling row`);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(150);
+  const desk = await banner();
+  ok(desk.visible && !desk.longHidden && /Not a real plan\. Made-up data for demos\. Nothing you enter here is sent\./.test(desk.text), 'on desktop the banner keeps its full text');
+  await ctx.close();
 }
 
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join('; ') : ''}`);

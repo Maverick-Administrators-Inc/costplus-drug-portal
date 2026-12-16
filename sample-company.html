@@ -708,6 +708,7 @@
   .ag-kicker{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--glp-light);}
   .ag-title{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.2;}
   .ag-sub{font-size:14px;line-height:1.5;color:#C2CCDC;}
+  .ag-note{font-size:12.5px;font-weight:600;color:var(--glp-light);}
   .ag-go{margin-left:auto;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--glp-light);white-space:nowrap;}
   @media (max-width:560px){ .a-glp1{flex-wrap:wrap;} .ag-go{margin-left:42px;} }
   .glp1-pointer{display:flex;align-items:flex-start;gap:10px;max-width:640px;margin:14px 0 0;padding:10px 14px 10px 12px;border-left:3px solid var(--glp);background:var(--glp-tint);border-radius:2px 8px 8px 2px;font-size:var(--t-small);line-height:1.55;color:var(--text);}
@@ -719,6 +720,15 @@
   .te-badge{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#7A1F1F;border-radius:3px;padding:3px 8px;}
   html.is-test-env body{padding-bottom:72px;}
   html.is-test-env .sidebar{height:calc(100vh - 65px - 40px);}
+  .te-short{display:none;}
+  /* phones: one short line, still always on screen */
+  @media (max-width:640px){
+    .test-env{flex-wrap:nowrap;white-space:nowrap;gap:8px;padding:7px 10px;font-size:12px;}
+    .te-badge{font-size:10px;letter-spacing:.08em;padding:2px 6px;}
+    .te-long{display:none;}
+    .te-short{display:inline;overflow:hidden;text-overflow:ellipsis;}
+    html.is-test-env body{padding-bottom:44px;}
+  }
   .ticket.ticket--demo{cursor:not-allowed;filter:grayscale(1);opacity:.75;rotate:0deg;translate:none;}
   .tk-demo{margin-left:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:2px 6px;}
 </style>
@@ -734,7 +744,7 @@
 </defs></svg>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span></div>
+<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span class="te-long"><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span><span class="te-short">Made-up data, nothing is sent.</span></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -781,7 +791,7 @@
           <span class="a-chip gold"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7S9 2 6 2a2.5 2.5 0 000 5h6z"/><path d="M12 7s3-5 6-5a2.5 2.5 0 010 5h-6z"/></svg></span>Savings Reward &mdash; up to $50 per fill</span>
           <span class="a-chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Covered by your employer</span>
         </div>
-        <a class="a-glp1" data-glp1 data-glp1-link href="glp1.html" hidden><svg aria-hidden="true"><use href="#glp-pen"/></svg><span class="ag-body"><span class="ag-kicker">Separate program</span><span class="ag-title">GLP-1 Program</span><span class="ag-sub">Taking a GLP-1 medication for <span data-glp1-scope="or"></span>? It has its own program, with its own steps and claim.</span></span><span class="ag-go" aria-hidden="true">Open &rarr;</span></a>
+        <a class="a-glp1" data-glp1 data-glp1-link href="glp1.html" hidden><svg aria-hidden="true"><use href="#glp-pen"/></svg><span class="ag-body"><span class="ag-kicker">Separate program</span><span class="ag-title">GLP-1 Program</span><span class="ag-sub">Taking a GLP-1 medication for <span data-glp1-scope="or"></span>? It has its own program, with its own steps and claim.</span><span class="ag-note">No Savings Reward on GLP-1 fills.</span></span><span class="ag-go" aria-hidden="true">Open &rarr;</span></a>
       </section>
 
       <div class="gap" aria-hidden="true"></div>
