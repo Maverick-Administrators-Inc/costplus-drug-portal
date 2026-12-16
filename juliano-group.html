@@ -683,6 +683,44 @@
     .r-strengths{gap:8px;}
     .r-strengths .chip{padding:9px 14px;}
   }
+
+  /* ===== GLP-1 Program: a separate program, so it never wears the Cost Plus
+     numerals or the reward gold; its ink is a muted teal. Every piece starts
+     hidden and is shown only when data/glp1-config.json turns the program on
+     for this tenant (see the GLP-1 script at the end of the page). ===== */
+  :root{ --glp:#1D6B66; --glp-deep:#134E4A; --glp-light:#8ED1C6; --glp-tint:rgba(29,107,102,.09); }
+  .sb-program[hidden],.a-glp1[hidden],.glp1-pointer[hidden],.test-env[hidden]{display:none;}
+  .sb-program{margin-top:28px;}
+  .sb-glp1{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid rgba(142,209,198,.28);border-left:3px solid var(--glp-light);border-radius:3px 10px 10px 3px;background:rgba(142,209,198,.07);color:#fff;text-decoration:none;transition:background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;}
+  @media (hover:hover){ .sb-glp1:hover{background:rgba(142,209,198,.14);border-color:rgba(142,209,198,.5);} }
+  .sb-glp1:focus-visible{outline:2px solid var(--glp-light);outline-offset:2px;}
+  .sb-glp1 svg,.a-glp1 svg,.glp1-pointer svg{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .sb-glp1 svg{width:20px;height:20px;flex-shrink:0;stroke:var(--glp-light);stroke-width:1.9;}
+  .sg-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .sg-title{font-size:14.5px;font-weight:700;}
+  .sg-sub{font-size:12px;line-height:1.45;color:#C2CCDC;}
+  .sg-go{margin-left:auto;color:var(--glp-light);font-weight:700;}
+  .a-glp1{display:flex;align-items:center;gap:16px;max-width:640px;margin-top:24px;padding:16px 18px;border:1px solid rgba(142,209,198,.35);border-left:4px solid var(--glp-light);border-radius:4px 12px 12px 4px;background:rgba(142,209,198,.08);color:#fff;text-decoration:none;transition:background-color var(--dur-fast) ease;}
+  @media (hover:hover){ .a-glp1:hover{background:rgba(142,209,198,.15);} }
+  .a-glp1:focus-visible{outline:2px solid var(--glp-light);outline-offset:3px;}
+  .a-glp1 svg{width:26px;height:26px;flex-shrink:0;stroke:var(--glp-light);stroke-width:1.8;}
+  .ag-body{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .ag-kicker{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--glp-light);}
+  .ag-title{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.2;}
+  .ag-sub{font-size:14px;line-height:1.5;color:#C2CCDC;}
+  .ag-go{margin-left:auto;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--glp-light);white-space:nowrap;}
+  @media (max-width:560px){ .a-glp1{flex-wrap:wrap;} .ag-go{margin-left:42px;} }
+  .glp1-pointer{display:flex;align-items:flex-start;gap:10px;max-width:640px;margin:14px 0 0;padding:10px 14px 10px 12px;border-left:3px solid var(--glp);background:var(--glp-tint);border-radius:2px 8px 8px 2px;font-size:var(--t-small);line-height:1.55;color:var(--text);}
+  .glp1-pointer svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;stroke:var(--glp);stroke-width:1.9;}
+  .glp1-pointer a{color:var(--glp-deep);font-weight:700;text-underline-offset:2px;}
+  /* private test environment only: a strip pinned to the bottom of the
+     screen, and a claim ticket that can't open the real claim form */
+  .test-env{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:9px 16px;background:repeating-linear-gradient(135deg,#7A1F1F 0 14px,#872424 14px 28px);color:#fff;font-size:13px;line-height:1.4;text-align:center;box-shadow:0 -4px 14px rgba(10,19,34,.25);}
+  .te-badge{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#7A1F1F;border-radius:3px;padding:3px 8px;}
+  html.is-test-env body{padding-bottom:72px;}
+  html.is-test-env .sidebar{height:calc(100vh - 65px - 40px);}
+  .ticket.ticket--demo{cursor:not-allowed;filter:grayscale(1);opacity:.75;rotate:0deg;translate:none;}
+  .tk-demo{margin-left:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:2px 6px;}
 </style>
 </head>
 <body>
@@ -691,8 +729,12 @@
   <symbol id="mvk-mark" viewBox="0 0 14 12"><path d="M7 1.1L13 11.1H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 5.3L10 10.2H4z" fill="currentColor"/></symbol>
   <!-- guilloché rosette — banknote lathework; stroke/fill inherit from the instance -->
   <symbol id="glc-rose" viewBox="0 0 200 200"><g transform="translate(100,100)"><circle r="97"/><circle r="93"/><circle r="86"/><circle r="58"/><circle r="30"/><ellipse rx="86" ry="30"/><ellipse rx="86" ry="30" transform="rotate(10)"/><ellipse rx="86" ry="30" transform="rotate(20)"/><ellipse rx="86" ry="30" transform="rotate(30)"/><ellipse rx="86" ry="30" transform="rotate(40)"/><ellipse rx="86" ry="30" transform="rotate(50)"/><ellipse rx="86" ry="30" transform="rotate(60)"/><ellipse rx="86" ry="30" transform="rotate(70)"/><ellipse rx="86" ry="30" transform="rotate(80)"/><ellipse rx="86" ry="30" transform="rotate(90)"/><ellipse rx="86" ry="30" transform="rotate(100)"/><ellipse rx="86" ry="30" transform="rotate(110)"/><ellipse rx="86" ry="30" transform="rotate(120)"/><ellipse rx="86" ry="30" transform="rotate(130)"/><ellipse rx="86" ry="30" transform="rotate(140)"/><ellipse rx="86" ry="30" transform="rotate(150)"/><ellipse rx="86" ry="30" transform="rotate(160)"/><ellipse rx="86" ry="30" transform="rotate(170)"/></g></symbol>
+  <!-- GLP-1 Program glyph: an injector pen, the program's own mark (never a step numeral) -->
+  <symbol id="glp-pen" viewBox="0 0 24 24"><path d="M16 3l5 5-11 11-5-5z"/><path d="M19.5 4.5l2-2"/><path d="M9 10l5 5"/><path d="M13.5 6.5l2 2"/><path d="M6.5 17.5L3 21"/></symbol>
 </defs></svg>
 <div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -721,6 +763,10 @@
       <li class="sb-item" data-target="sec-submit"><a class="sb-link" href="#sec-submit"><span class="sb-ix" aria-hidden="true">04</span>Submit a Receipt</a></li>
       <li class="sb-item" data-target="sec-paid"><a class="sb-link" href="#sec-paid"><span class="sb-ix" aria-hidden="true">05</span>How You Get Paid</a></li>
     </ul>
+    <div class="sb-program" data-glp1 hidden>
+      <p class="sb-label">Another program in your plan</p>
+      <a class="sb-glp1" data-glp1-link href="glp1.html"><svg aria-hidden="true"><use href="#glp-pen"/></svg><span class="sg-body"><span class="sg-title">GLP-1 Program</span><span class="sg-sub"><span data-glp1-scope="and"></span> medications, bought from the manufacturer</span></span><span class="sg-go" aria-hidden="true">&rarr;</span></a>
+    </div>
     <div class="sb-foot">Questions? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</div>
   </aside>
 
@@ -735,6 +781,7 @@
           <span class="a-chip gold"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7S9 2 6 2a2.5 2.5 0 000 5h6z"/><path d="M12 7s3-5 6-5a2.5 2.5 0 010 5h-6z"/></svg></span>Savings Reward &mdash; up to $50 per fill</span>
           <span class="a-chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Covered by your employer</span>
         </div>
+        <a class="a-glp1" data-glp1 data-glp1-link href="glp1.html" hidden><svg aria-hidden="true"><use href="#glp-pen"/></svg><span class="ag-body"><span class="ag-kicker">Separate program</span><span class="ag-title">GLP-1 Program</span><span class="ag-sub">Taking a GLP-1 medication for <span data-glp1-scope="or"></span>? It has its own program, with its own steps and claim.</span></span><span class="ag-go" aria-hidden="true">Open &rarr;</span></a>
       </section>
 
       <div class="gap" aria-hidden="true"></div>
@@ -780,6 +827,7 @@
           <div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="drugSearch" type="text" placeholder="e.g. Metformin, Atorvastatin, Lisinopril…" /><kbd class="enter-hint" aria-hidden="true">&#9166;</kbd></div>
           <button type="button" aria-label="See your savings"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
         </div>
+        <p class="glp1-pointer" data-glp1 hidden><svg aria-hidden="true"><use href="#glp-pen"/></svg><span>Looking for a GLP-1 medication for <span data-glp1-scope="or"></span>? Those aren&rsquo;t bought on Cost Plus. <a data-glp1-link href="glp1.html">Go to the GLP-1 Program &rarr;</a></span></p>
         </div>
 
         <div class="check-out">
@@ -969,6 +1017,7 @@
   </div>
 </footer>
 
+<script src="glp1.js"></script>
 <script>
   // Sidebar scroll-spy
   (function(){
@@ -1424,6 +1473,49 @@
     paper.addEventListener('animationend', function(e){
       if(e.animationName === 'reprint-settle') paper.classList.remove('reprint');
     });
+  })();
+
+  // GLP-1 Program link + the private test environment. Every tenant carries
+  // this same block; nothing here is per tenant (the parity rule). The slug is
+  // the page's file name. The test tenant shows its banner and never links to
+  // the real claim form; that part needs no network, so it works over file://
+  // too. The GLP-1 pieces show only when data/glp1-config.json says the
+  // program is live for this slug; any failure (404, bad file, file://)
+  // leaves them hidden.
+  (function(){
+    var G = window.GLP1;
+    if(!G) return;
+    var slug = G.slugFromPath(location.pathname);
+
+    if(slug === G.TEST_SLUG){
+      document.documentElement.classList.add('is-test-env');
+      document.getElementById('testEnv').hidden = false;
+      var t = document.querySelector('.ticket');
+      if(t){
+        t.removeAttribute('href'); t.removeAttribute('target'); t.removeAttribute('rel');
+        t.setAttribute('role', 'link'); t.setAttribute('aria-disabled', 'true');
+        t.classList.add('ticket--demo');
+        t.querySelector('.tk-body').innerHTML = 'Submit a Claim <span class="tk-demo">Demo only</span>';
+        t.addEventListener('click', function(e){ e.preventDefault(); });
+        var note = t.nextElementSibling;
+        if(note && note.tagName === 'P') note.textContent = 'Demo only: the test environment never opens the real claim form.';
+      }
+    }
+
+    if(!window.fetch) return;
+    fetch('data/glp1-config.json')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(cfg){
+        var group = cfg && G.liveGroup(cfg, slug);
+        if(!group) return;
+        var href = 'glp1.html?co=' + encodeURIComponent(slug);
+        document.querySelectorAll('[data-glp1-link]').forEach(function(a){ a.href = href; });
+        document.querySelectorAll('[data-glp1-scope]').forEach(function(s){
+          s.textContent = s.dataset.glp1Scope === 'and' ? G.scopeText(group, 'and', true) : G.scopeText(group, 'or');
+        });
+        document.querySelectorAll('[data-glp1]').forEach(function(el){ el.hidden = false; });
+      })
+      .catch(function(){});
   })();
 
   document.getElementById('yr').textContent = new Date().getFullYear();

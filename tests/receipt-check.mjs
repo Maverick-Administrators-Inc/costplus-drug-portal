@@ -19,6 +19,7 @@ import { chromium } from 'playwright-core';
 import { serve } from './serve.mjs';
 
 const pages = process.argv.slice(2).length ? process.argv.slice(2) : ['alkeme.html', 'acme-corporation.html', 'verita-global.html', 'kamco-supply-corp-of-boston.html', 'sample-company.html', 'zampell-refractories.html', 'juliano-group.html', 'coverys.html'];
+if (!process.argv.slice(2).length) pages.push('maverick-testing-environment.html'); // the private demo tenant
 
 const { server, port } = await serve();
 const browser = await chromium.launch();

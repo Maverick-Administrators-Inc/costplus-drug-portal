@@ -1,0 +1,20 @@
+{
+  "maverick-testing-environment": {
+    "level": "diabetes_and_weight",
+    "effective_date": "2026-12-01",
+    "diabetes": {
+      "channel": "manufacturer_direct",
+      "sources": ["lilly_direct", "novocare"],
+      "payment_method": "reimbursement",
+      "cost_share": { "type": "none" },
+      "fills_per_year": null
+    },
+    "weight_management": {
+      "channel": "manufacturer_direct",
+      "sources": ["lilly_direct", "novocare"],
+      "payment_method": "reimbursement",
+      "cost_share": { "type": "percent", "rate": 0.30, "cap": null },
+      "fills_per_year": null
+    }
+  }
+}

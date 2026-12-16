@@ -22,6 +22,7 @@ const TENANTS = {
   'zampell-refractories.html': { name: 'Zampell Refractories, Inc.', legal: 'Zampell Refractories, Inc.' },
   'juliano-group.html': { name: 'Juliano Group, Inc.', legal: 'Juliano Group, Inc.' },
   'coverys.html': { name: 'Coverys', legal: 'Coverys' },
+  'maverick-testing-environment.html': { name: 'Maverick’s Testing Environment', legal: 'Maverick’s Testing Environment' },
 };
 
 let fail = 0;

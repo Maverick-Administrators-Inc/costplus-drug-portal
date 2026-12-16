@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GLP-1 Program | Alkeme Rx Redirect</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="maverick-logo.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* One shared page for every group (?co=<slug>). Same paper-and-ink look as
+     the member portal; the GLP-1 Program wears its own teal so it never reads
+     as a Cost Plus step, and never the reward gold. */
+  :root{
+    --ink:#25475e; --ink-2:#203E52; --ink-3:#1C3647;
+    --bg:#EAEFF6; --panel:#ffffff; --paper:#FDFCF9;
+    --text:#0A121F; --muted:#50617B; --faint:#8D99AD; --line:#DDE3EE;
+    --accent:#25475e; --accent-deep:#1A3444;
+    --glp:#1D6B66; --glp-deep:#134E4A; --glp-light:#8ED1C6; --glp-tint:rgba(29,107,102,.09);
+    --gold:#F4BD50;
+    --shadow-sm:0 1px 2px rgba(10,19,34,.05), 0 2px 8px rgba(10,19,34,.05);
+    --shadow-md:0 10px 26px -6px rgba(10,19,34,.16), 0 4px 10px rgba(10,19,34,.06);
+    --shadow-lift:0 16px 36px -8px rgba(10,19,34,.22), 0 6px 14px rgba(10,19,34,.08);
+    --font-display:'Fraunces', Georgia, serif;
+    --font-ui:'Libre Franklin', system-ui, sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    --dur-fast:150ms; --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-padding-top:90px;}
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
+  body{margin:0;font-family:var(--font-ui);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;font-weight:600;}
+  :focus-visible{outline:2px solid var(--glp-deep);outline-offset:2px;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(253,252,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .topbar-inner{max-width:1440px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:18px;}
+  .brand{display:flex;align-items:center;text-decoration:none;}
+  .brand img{height:30px;}
+  .crumb{display:flex;align-items:baseline;gap:12px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+  .crumb .sep{font-weight:400;color:#C9CFDC;}
+  .crumb .co{color:var(--glp-deep);}
+  .exit{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:8px 13px;}
+  @media (hover:hover){ .exit:hover{color:var(--accent-deep);border-color:var(--accent);} }
+
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 48px;}
+
+  /* hero: the program's own sheet of ink, with the teal rule */
+  .g-hero{position:relative;overflow:hidden;border-radius:20px;padding:56px 52px 48px;background:linear-gradient(165deg,var(--ink) 0%,var(--ink-2) 55%,var(--ink-3) 100%);color:#fff;box-shadow:var(--shadow-lift);border-top:4px solid var(--glp-light);}
+  .g-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 85%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 85%);pointer-events:none;}
+  .g-hero > *{position:relative;}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--glp-deep);margin:0 0 14px;}
+  .g-hero .eyebrow{color:var(--glp-light);}
+  .eyebrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .g-hero h1{font-size:clamp(38px,5vw,58px);line-height:1.1;letter-spacing:-.01em;margin:4px 0 18px;}
+  .g-lead{font-size:18px;line-height:1.6;color:#DCE4EF;max-width:640px;margin:0 0 22px;}
+  .g-separate{display:flex;gap:12px;align-items:flex-start;max-width:660px;padding:14px 16px;border:1px solid rgba(142,209,198,.35);border-left:4px solid var(--glp-light);border-radius:4px 12px 12px 4px;background:rgba(142,209,198,.08);font-size:14.5px;color:#E7ECF5;line-height:1.55;}
+  .g-separate strong{color:#fff;}
+  .g-back{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--glp-light);text-decoration:none;border-bottom:1px solid rgba(142,209,198,.45);padding-bottom:2px;}
+
+  /* lettered index: A–H, never the Cost Plus numerals */
+  .g-index{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;}
+  .g-index a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:600;color:var(--text);text-decoration:none;}
+  .g-index a span{font-family:var(--font-display);font-style:italic;color:var(--glp);}
+  @media (hover:hover){ .g-index a:hover{border-color:var(--glp);background:var(--glp-tint);} }
+
+  .g-sec{position:relative;margin-top:22px;padding:44px 48px 46px;background:var(--paper);background-image:var(--grain);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);scroll-margin-top:84px;}
+  .g-ix{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:18px;color:var(--glp);padding-right:12px;margin-right:4px;border-right:1px solid color-mix(in srgb, var(--glp) 30%, var(--line));text-transform:none;letter-spacing:0;}
+  .g-sec h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em;margin-bottom:12px;}
+  .g-sub{color:var(--muted);font-size:16px;max-width:660px;margin:0 0 26px;}
+  .g-sec h3{font-size:20px;margin:0 0 8px;}
+  .g-sec p{max-width:68ch;}
+  .g-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;max-width:720px;}
+  .g-list li{position:relative;padding-left:24px;font-size:15.5px;color:var(--text);}
+  .g-list li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--glp);rotate:45deg;}
+  .g-list strong{color:var(--glp-deep);}
+
+  .g-steps{margin:0;padding:0;list-style:none;counter-reset:st;max-width:720px;}
+  .g-steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);}
+  .g-steps li:first-child{border-top:0;}
+  .g-steps li::before{content:counter(st);font-family:var(--font-mono);font-weight:700;font-size:13px;color:var(--glp);padding-top:2px;}
+  .g-steps strong{display:block;color:var(--text);font-size:16px;margin-bottom:2px;}
+
+  .g-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+  .g-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--glp);border-radius:4px 12px 12px 4px;padding:20px 22px;}
+  .g-card h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .g-card .g-tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--glp-deep);border:1px solid color-mix(in srgb, var(--glp) 45%, transparent);border-radius:3px;padding:2px 6px;}
+  .g-card p{margin:0 0 10px;color:var(--muted);font-size:14.5px;}
+  .g-card ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--text);}
+  .g-card ul li{margin:3px 0;}
+  .g-card .g-gen{color:var(--muted);}
+  .g-card a{color:var(--glp-deep);font-weight:600;text-underline-offset:2px;}
+  .g-info{border-left-color:var(--accent);}
+
+  /* chips: the portal's strength-chip style */
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-family:var(--font-ui);font-size:13.5px;font-weight:500;line-height:1.2;color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;}
+  @media (hover:hover){ .chip:hover{background:var(--glp-tint);border-color:var(--glp);} }
+  .chip[aria-pressed="true"]{background:var(--glp-tint);border-color:var(--glp);color:var(--glp-deep);font-weight:700;}
+  .chip small{font-size:11px;color:var(--muted);font-weight:500;}
+  .g-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+  .g-pick-lbl{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+  .g-pick-lbl span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--glp);color:#fff;font-size:10.5px;letter-spacing:0;}
+  .g-hint{font-size:13.5px;color:var(--faint);margin:0 0 18px;}
+
+  .g-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;}
+  @media (max-width:900px){ .g-calc{grid-template-columns:1fr;} }
+  /* the estimate prints like the portal's receipt: mono, ruled, tear-off foot */
+  .g-quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-md);padding:20px 22px 22px;font-family:var(--font-mono);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;}
+  .g-quote.empty{box-shadow:none;border:1.5px dashed color-mix(in srgb, var(--glp) 35%, var(--line));background:none;text-align:center;color:var(--faint);padding:46px 22px;font-weight:600;}
+  .q-head{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+  .q-drug{font-size:14.5px;font-weight:700;}
+  .q-form{color:var(--muted);font-family:var(--font-ui);font-size:12.5px;margin-bottom:12px;}
+  .q-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;}
+  .q-line .v{font-weight:700;white-space:nowrap;}
+  .q-price .v{font-family:var(--font-display);font-style:italic;font-size:30px;color:var(--glp-deep);}
+  .q-price .per{font-family:var(--font-ui);font-size:12px;color:var(--muted);font-style:normal;}
+  .g-conds{margin:4px 0 10px;padding:8px 10px 8px 26px;background:var(--glp-tint);border-radius:6px;font-family:var(--font-ui);font-size:12px;line-height:1.5;color:var(--text);}
+  .g-conds li{margin:2px 0;}
+  .q-intro{margin:10px 0;padding:10px 12px;border:1px dashed color-mix(in srgb, var(--glp) 45%, var(--line));border-radius:6px;}
+  .q-intro .q-line .v{color:var(--glp-deep);}
+  .q-intro .q-sub{font-family:var(--font-ui);font-size:12px;color:var(--muted);}
+  .q-rule{border-top:2px solid var(--text);margin:10px 0 8px;}
+  .q-plan .v{color:var(--glp-deep);}
+  .q-foot{margin:14px 0 0;font-family:var(--font-ui);font-size:11.5px;color:var(--muted);line-height:1.55;}
+  .q-foot a{color:var(--glp-deep);font-weight:600;}
+
+  /* eligibility self-check */
+  .g-q{border:0;margin:0 0 16px;padding:0;}
+  .g-q legend{font-size:15.5px;font-weight:600;margin-bottom:8px;padding:0;}
+  .g-opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .g-opt{position:relative;display:inline-flex;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;cursor:pointer;}
+  .g-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;}
+  .g-opt:has(input:checked){background:var(--glp-tint);border-color:var(--glp);color:var(--glp-deep);font-weight:700;}
+  .g-opt:has(input:focus-visible){outline:2px solid var(--glp-deep);outline-offset:2px;}
+  .g-result{margin-top:10px;max-width:720px;padding:16px 18px;border-radius:4px 12px 12px 4px;border:1px solid var(--line);border-left:4px solid var(--faint);background:#fff;font-size:15px;}
+  .g-result.ok{border-left-color:var(--glp);}
+  .g-result.no{border-left-color:#B42318;}
+  .g-result strong{display:block;margin-bottom:4px;}
+  .g-result ul{margin:6px 0 0;padding-left:18px;}
+
+  /* demo claim */
+  .g-claim{margin-top:34px;padding:26px 28px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);}
+  .g-claim h3{display:flex;align-items:center;gap:10px;}
+  .g-demo{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A1F1F;border:1px solid #7A1F1F;border-radius:3px;padding:2px 7px;}
+  .g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0;}
+  @media (max-width:640px){ .g-grid{grid-template-columns:1fr;} }
+  .g-field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+  .g-field input,.g-field select{width:100%;height:42px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:var(--paper);color:var(--text);}
+  .g-field input:focus,.g-field select:focus{outline:none;border-color:var(--glp);box-shadow:0 0 0 3px var(--glp-tint);background:#fff;}
+  .g-field input:disabled{background:#F1F3F8;color:var(--faint);}
+  .g-field .g-off-note{display:block;font-size:12px;color:var(--faint);margin-top:4px;}
+  .g-money{position:relative;}
+  .g-money span{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--faint);font-weight:600;}
+  .g-money input{padding-left:24px;font-family:var(--font-mono);}
+  .g-attest{display:flex;gap:10px;align-items:flex-start;max-width:720px;padding:14px 16px;margin:4px 0 6px;border:1px solid var(--line);border-left:4px solid var(--glp);border-radius:4px 10px 10px 4px;background:var(--glp-tint);font-size:14.5px;cursor:pointer;}
+  .g-attest input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--glp);}
+  .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border:0;border-radius:12px;font-family:var(--font-ui);font-size:15px;font-weight:700;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(160deg,var(--glp) 0%, var(--glp-deep) 100%);box-shadow:0 8px 20px -8px rgba(19,78,74,.6);margin-top:14px;}
+  .btn:disabled{cursor:not-allowed;background:#C9D0DC;color:#5B6880;box-shadow:none;}
+  .g-summary{margin-top:16px;padding:18px 20px;border-radius:10px;background:var(--paper);border:1.5px solid var(--glp);font-size:17px;line-height:1.6;}
+  .g-summary strong{font-family:var(--font-mono);}
+  .g-pending{margin:12px 0 0;font-size:12.5px;color:var(--muted);max-width:720px;}
+  .g-submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);}
+  .g-submit-row .btn{margin-top:0;}
+  .g-submit-row p{margin:0;font-size:13px;color:var(--muted);}
+
+  .g-refill{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:10px;}
+  .g-refill .g-field{width:220px;}
+  .g-refill-out{flex:1;min-width:240px;font-size:15.5px;}
+  .g-refill-out strong{color:var(--glp-deep);}
+
+  details.g-faq{border-bottom:1px solid var(--line);max-width:760px;}
+  details.g-faq:first-of-type{border-top:1px solid var(--line);}
+  details.g-faq summary{cursor:pointer;padding:16px 2px;font-weight:600;font-size:15.5px;list-style-position:outside;}
+  details.g-faq p{margin:0 0 16px;color:var(--muted);font-size:15px;}
+  .g-contact{margin-top:26px;font-size:15px;color:var(--muted);}
+  .g-contact a{color:var(--glp-deep);font-weight:700;}
+
+  /* the neutral answer for every group the program isn't on for */
+  .g-off{margin-top:10px;padding:56px 52px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);}
+  .g-off h1{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px;}
+  .g-off p{color:var(--muted);font-size:16px;max-width:620px;}
+  .g-off a.inline{color:var(--accent-deep);font-weight:700;}
+  .g-off .btn{background:linear-gradient(160deg,var(--accent) 0%, var(--accent-deep) 100%);box-shadow:none;}
+
+  footer.site{background:linear-gradient(180deg,var(--ink-2) 0%,var(--ink) 100%);color:#C2CCDC;margin-top:40px;}
+  .foot-inner{max-width:1440px;margin:0 auto;padding:44px 32px 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 56px;}
+  .foot-inner p{margin:0;font-size:14px;line-height:1.7;max-width:520px;}
+  .foot-inner strong{color:#e7ecf5;}
+  .foot-contact{font-size:14px;line-height:1.8;}
+  .foot-contact a{color:#DBE3EF;}
+
+  /* private test environment only (same strip as the portal) */
+  .test-env{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:9px 16px;background:repeating-linear-gradient(135deg,#7A1F1F 0 14px,#872424 14px 28px);color:#fff;font-size:13px;line-height:1.4;text-align:center;box-shadow:0 -4px 14px rgba(10,19,34,.25);}
+  .te-badge{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#7A1F1F;border-radius:3px;padding:3px 8px;}
+  html.is-test-env body{padding-bottom:72px;}
+
+  @media (max-width:760px){
+    .topbar-inner{padding:14px 16px;gap:12px;}
+    .brand img{height:22px;}
+    .crumb{letter-spacing:.1em;}
+    .wrap{padding:16px 12px 32px;}
+    .g-hero{padding:40px 24px 34px;border-radius:16px;}
+    .g-sec{padding:32px 22px 34px;}
+    .g-off{padding:40px 24px;}
+    .g-claim{padding:20px 16px;}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="glp-pen" viewBox="0 0 24 24"><path d="M16 3l5 5-11 11-5-5z"/><path d="M19.5 4.5l2-2"/><path d="M9 10l5 5"/><path d="M13.5 6.5l2 2"/><path d="M6.5 17.5L3 21"/></symbol>
+</defs></svg>
+
+<div class="test-env" id="testEnv" role="note" aria-label="Test environment" hidden><span class="te-badge">Test environment</span><span><strong>Not a real plan.</strong> Made-up data for demos. Nothing you enter here is sent.</span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="alkeme-rx-redirect-logo.png" alt="Alkeme Rx Redirect logo" /></a>
+    <span class="crumb"><span class="sep">/</span><span class="co">GLP-1 Program</span></span>
+    <a class="exit" href="index.html">Exit</a>
+  </div>
+</header>
+
+<main class="wrap" id="main" aria-busy="true">
+
+  <!-- One answer for every group the program isn't live for (unknown slug,
+       "off", a future start date, or data that didn't load): identical, so a
+       URL never confirms whether a group exists. -->
+  <section class="g-off" id="gOff" hidden>
+    <p class="eyebrow"><svg aria-hidden="true"><use href="#glp-pen"/></svg>GLP-1 Program</p>
+    <h1>This program isn&rsquo;t offered by your plan</h1>
+    <p>If you have questions about your benefits, contact Maverick Administrators at <a class="inline" href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</p>
+    <a class="btn" href="index.html">Go to the member portal</a>
+  </section>
+  <noscript>
+    <section class="g-off">
+      <h1>This program isn&rsquo;t offered by your plan</h1>
+      <p>If you have questions about your benefits, contact Maverick Administrators at RxRedirect@mavericktpa.com or call (800) 341-9000.</p>
+    </section>
+  </noscript>
+
+  <div id="gProgram" hidden>
+    <section class="g-hero" aria-labelledby="gTitle">
+      <p class="eyebrow"><svg aria-hidden="true"><use href="#glp-pen"/></svg>Alkeme Rx Redirect &middot; Separate program</p>
+      <h1 id="gTitle">GLP-1 Program</h1>
+      <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer at its self-pay price, and your plan pays for it.</p>
+      <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus, and they have their own claim. Bring your GLP-1 questions here, not to the Cost Plus drug lookup.</span></div>
+      <a class="g-back" id="gBack" href="index.html">&larr; Back to your member portal</a>
+    </section>
+
+    <ul class="g-index" id="gIndex" aria-label="On this page"></ul>
+
+    <section class="g-sec" id="g-what" data-title="What it is">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>The program</p>
+      <h2>What this program is</h2>
+      <ul class="g-list" id="whatList"></ul>
+    </section>
+
+    <section class="g-sec" id="g-eligible" data-title="Am I eligible?">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Eligibility</p>
+      <h2>Am I eligible?</h2>
+      <p class="g-sub">Answer a few questions to check. Nothing you choose here is saved or sent.</p>
+      <!-- HDHP: spec 3.4 says to reuse an existing Cost Plus HDHP gate, but no
+           such gate exists in this site. This simple self-check stands in for
+           it, pending confirmation. No dollar figure on purpose. -->
+      <fieldset class="g-q"><legend>Are you enrolled in your employer&rsquo;s medical plan?</legend><div class="g-opts"><label class="g-opt"><input type="radio" name="eq-plan" value="yes">Yes</label><label class="g-opt"><input type="radio" name="eq-plan" value="no">No</label></div></fieldset>
+      <fieldset class="g-q"><legend>Do you have a prescription for a GLP-1 medication?</legend><div class="g-opts"><label class="g-opt"><input type="radio" name="eq-rx" value="yes">Yes</label><label class="g-opt"><input type="radio" name="eq-rx" value="no">No</label></div></fieldset>
+      <fieldset class="g-q"><legend>Are you covered by Medicare, Medicaid or TRICARE?</legend><div class="g-opts"><label class="g-opt"><input type="radio" name="eq-gov" value="yes">Yes</label><label class="g-opt"><input type="radio" name="eq-gov" value="no">No</label></div></fieldset>
+      <fieldset class="g-q"><legend>Are you on a high-deductible health plan (HDHP)?</legend><div class="g-opts"><label class="g-opt"><input type="radio" name="eq-hdhp" value="yes">Yes</label><label class="g-opt"><input type="radio" name="eq-hdhp" value="no">No</label><label class="g-opt"><input type="radio" name="eq-hdhp" value="unsure">Not sure</label></div></fieldset>
+      <fieldset class="g-q" id="eqDedQ" hidden><legend>Have you met your plan&rsquo;s deductible for this year?</legend><div class="g-opts"><label class="g-opt"><input type="radio" name="eq-ded" value="yes">Yes</label><label class="g-opt"><input type="radio" name="eq-ded" value="no">No</label></div></fieldset>
+      <div class="g-result" id="eqResult" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="g-sec" id="g-covered" data-title="What&rsquo;s covered">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Your plan</p>
+      <h2>What&rsquo;s covered for your plan</h2>
+      <div class="g-cards" id="coveredCards"></div>
+    </section>
+
+    <section class="g-sec" id="g-price" data-title="Price my medication">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Price estimate</p>
+      <h2>Price my medication</h2>
+      <p class="g-sub">Pick your medication, then the form, then the dose. You&rsquo;ll see the estimated price, the conditions that come with it, your share and what your plan pays.</p>
+      <div class="g-calc">
+        <div>
+          <p class="g-pick-lbl"><span>1</span>Medication</p>
+          <div class="g-chips" id="pickDrug" role="group" aria-label="Medication"></div>
+          <p class="g-pick-lbl"><span>2</span>Form</p>
+          <div class="g-chips" id="pickForm" role="group" aria-label="Form"><p class="g-hint">Pick a medication first.</p></div>
+          <p class="g-pick-lbl"><span>3</span>Dose</p>
+          <div class="g-chips" id="pickDose" role="group" aria-label="Dose"><p class="g-hint">Pick a medication first.</p></div>
+        </div>
+        <div class="g-quote empty" id="quote" aria-live="polite">Your estimate prints here</div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="g-order" data-title="How to order">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Ordering</p>
+      <h2>How to order from the manufacturer</h2>
+      <p class="g-sub">You buy as a self-pay (cash) patient, not through insurance. Follow the steps for the manufacturer that makes your medication.</p>
+      <div class="g-cards" id="orderCards"></div>
+    </section>
+
+    <section class="g-sec" id="g-paid" data-title="Get paid">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Getting paid</p>
+      <h2>How you get paid back</h2>
+      <div id="paidReimb">
+        <ol class="g-steps">
+          <li><span><strong>Buy as a self-pay patient</strong>Pay at the manufacturer&rsquo;s checkout with your own card.</span></li>
+          <li><span><strong>Submit a GLP-1 claim</strong>Include your name, email, member ID, employer, the drug and dose, the purchase date, the order number, the amount you paid, the manufacturer&rsquo;s order confirmation or receipt, and a copy of your prescription (or the manufacturer&rsquo;s prescription-received confirmation).</span></li>
+          <li><span><strong>We review it and pay you back</strong>Maverick reviews your claim and pays you what you paid minus your share, in the weekly payment run: ACH direct deposit, check or Tremendous.</span></li>
+        </ol>
+        <p class="g-pending">GLP-1 claims are separate from Cost Plus claims. Please don&rsquo;t use the Cost Plus claim form for a GLP-1 medication.</p>
+
+        <!-- The real GLP-1 claim intake is pending PHI approval (prescriptions
+             and receipts are protected health information). Until then this
+             screen never submits anywhere, for any group: there is no form
+             element, no claim-form link and no network call, and the upload fields
+             stay disabled. -->
+        <div class="g-claim" id="claimDemo" role="group" aria-labelledby="claimTitle">
+          <h3 id="claimTitle">GLP-1 claim <span class="g-demo">Demo only</span></h3>
+          <p class="g-pending">A preview of the GLP-1 claim. Nothing you type is sent or saved, and no files are collected.</p>
+          <div class="g-grid">
+            <div class="g-field"><label for="cName">Full name</label><input id="cName" type="text" autocomplete="off" /></div>
+            <div class="g-field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="off" /></div>
+            <div class="g-field"><label for="cMember">Member ID</label><input id="cMember" type="text" autocomplete="off" /></div>
+            <div class="g-field"><label for="cEmployer">Employer</label><input id="cEmployer" type="text" autocomplete="off" /></div>
+            <div class="g-field"><label for="cDrug">Medication</label><select id="cDrug"></select></div>
+            <div class="g-field"><label for="cDose">Dose</label><select id="cDose"></select></div>
+            <div class="g-field"><label for="cDate">Purchase date</label><input id="cDate" type="date" autocomplete="off" /></div>
+            <div class="g-field"><label for="cOrder">Order number</label><input id="cOrder" type="text" autocomplete="off" /></div>
+            <div class="g-field"><label for="cPaid">Amount paid</label><div class="g-money"><span aria-hidden="true">$</span><input id="cPaid" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" /></div></div>
+            <div class="g-field"><label for="cReceipt">Order confirmation or receipt</label><input id="cReceipt" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
+            <div class="g-field"><label for="cRx">Prescription (or prescription-received confirmation)</label><input id="cRx" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
+          </div>
+          <label class="g-attest"><input type="checkbox" id="cAttest" /><span>I bought this medication as a self-pay (cash) patient. I did not use insurance for this purchase.</span></label>
+          <button type="button" class="btn" id="cPreview" disabled>Preview my reimbursement</button>
+          <div class="g-summary" id="cSummary" aria-live="polite" hidden></div>
+          <p class="g-pending" id="cRule">Pending confirmation: in this demo your share is figured on what you paid, counting no more than the estimated price for that dose.</p>
+          <div class="g-submit-row">
+            <button type="button" class="btn" id="cSubmit" disabled aria-disabled="true">Submit: demo only, nothing is sent</button>
+            <p>Claims can&rsquo;t be submitted here yet.</p>
+          </div>
+        </div>
+      </div>
+      <div class="g-cards" id="paidCard" hidden></div>
+    </section>
+
+    <section class="g-sec" id="g-refill" data-title="Refill reminder">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Refills</p>
+      <h2>Refill on time to keep your price</h2>
+      <div id="refillRules"></div>
+      <div class="g-refill">
+        <div class="g-field"><label for="lastFill">Date of your last fill</label><input id="lastFill" type="date" autocomplete="off" /></div>
+        <p class="g-refill-out" id="refillOut" aria-live="polite">Enter the date of your last fill to see your refill deadline. Nothing is saved.</p>
+      </div>
+    </section>
+
+    <section class="g-sec" id="g-faq" data-title="FAQ and contact">
+      <p class="eyebrow"><span class="g-ix" data-ix></span>Questions</p>
+      <h2>Common questions</h2>
+      <details class="g-faq"><summary>Is this the same as Cost Plus Drugs?</summary><p>No. Cost Plus Drugs is a separate program for generic medications. GLP-1 medications are bought directly from the manufacturer, and they have their own claim. Use this page for GLP-1 questions, not the Cost Plus drug lookup.</p></details>
+      <details class="g-faq"><summary>Can I use my insurance at the manufacturer&rsquo;s checkout?</summary><p>No. Buy as a self-pay (cash) patient. The manufacturer&rsquo;s self-pay price can&rsquo;t be combined with insurance, and you confirm this when you submit your claim.</p></details>
+      <details class="g-faq"><summary>Who can&rsquo;t use this program?</summary><p>Members covered by Medicare, Medicaid or TRICARE, because the manufacturers&rsquo; self-pay programs exclude them. Members on a high-deductible health plan can use it once they&rsquo;ve met their plan&rsquo;s deductible.</p></details>
+      <details class="g-faq"><summary>Are the prices on this page guaranteed?</summary><p>No. They are estimates, checked by hand on the manufacturers&rsquo; websites. The manufacturer&rsquo;s checkout price always governs, and every price is shown with the conditions that apply to it.</p></details>
+      <details class="g-faq"><summary>Is there anything paid on top of my share?</summary><p>No. GLP-1 fills are paid back at your plan&rsquo;s share of the price, with no extra payment on top.</p></details>
+      <details class="g-faq"><summary>When will I be paid?</summary><p>Maverick reviews each claim and pays in the weekly payment run, by ACH direct deposit, check or Tremendous.</p></details>
+      <p class="g-contact">Questions about the GLP-1 Program? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="foot-inner">
+    <p><strong>Alkeme Rx Redirect</strong> is administered by <strong>Maverick Administrators</strong>.</p>
+    <div class="foot-contact"><a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> &middot; (800) 341-9000<br>10606 Trademark Pkwy N, Suite 201A, Rancho Cucamonga, CA 91730</div>
+  </div>
+</footer>
+
+<script src="glp1.js"></script>
+<script>
+  (function(){
+    var main = document.getElementById('main');
+    var G = window.GLP1;
+    function off(){ document.getElementById('gOff').hidden = false; main.removeAttribute('aria-busy'); }
+    if(!G || !window.fetch){ off(); return; }
+
+    var slug = (new URLSearchParams(location.search).get('co') || '').trim().toLowerCase();
+    if(slug === G.TEST_SLUG){
+      document.documentElement.classList.add('is-test-env');
+      document.getElementById('testEnv').hidden = false;
+    }
+
+    // Both files are always requested, whatever the slug, so the network
+    // traffic is the same for every visitor.
+    function getJSON(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error(url); return r.json(); }); }
+    Promise.all([getJSON('data/glp1-config.json'), getJSON('data/glp1-prices.json')])
+      .then(function(d){
+        var group = G.liveGroup(d[0], slug);
+        if(!group || !d[1] || !Array.isArray(d[1].drugs)) return off();
+        render(group, d[1]);
+        main.removeAttribute('aria-busy');
+      })
+      .catch(off);
+
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function el(id){ return document.getElementById(id); }
+    var money = G.money;
+
+    function render(group, catalog){
+      var today = G.todayISO();
+      var inds = G.offeredIndications(group);
+      var direct = inds.filter(function(k){ return group[k].channel === 'manufacturer_direct'; });
+      var records = G.allDrugsFor(group, catalog);
+      var label = function(k){ return G.INDICATION_LABELS[k]; };
+      var indOf = function(rec){ return group[rec.indication_key]; };
+
+      el('gBack').href = encodeURIComponent(slug) + '.html';
+      el('gProgram').hidden = false;
+
+      // A. what the program is, said plainly per indication
+      var what = '<li>You buy directly from the manufacturer at its self-pay (cash) price, not through insurance. Manufacturer self-pay prices can&rsquo;t be combined with insurance.</li>';
+      inds.forEach(function(k){
+        var c = group[k];
+        if(c.channel === 'regular_plan'){
+          what += '<li><strong>' + label(k) + ':</strong> stays on your regular pharmacy plan. ' + esc(c.note || 'Your ' + label(k).toLowerCase() + ' medication is covered through your regular pharmacy plan at your usual copay.') + '</li>';
+        } else {
+          var srcs = (c.sources || []).map(function(s){ return G.SOURCE_LABELS[s]; }).filter(Boolean).join(' or ');
+          var pay = c.payment_method === 'reimbursement' ? 'You pay at checkout, then send us your receipt and we pay you back. ' : '';
+          what += '<li><strong>' + label(k) + ':</strong> buy from ' + esc(srcs) + '. ' + pay + esc(G.shareText(c.cost_share)) +
+                  (typeof c.fills_per_year === 'number' ? ' Up to ' + c.fills_per_year + ' fills a year.' : '') + '</li>';
+        }
+      });
+      what += '<li>GLP-1 fills are paid back at your plan&rsquo;s share of the price, with no extra payment on top.</li>';
+      el('whatList').innerHTML = what;
+
+      // C. what's covered (regular_plan shows the information card, no prices)
+      var cards = '';
+      inds.forEach(function(k){
+        var c = group[k];
+        if(c.channel === 'regular_plan'){
+          cards += '<div class="g-card g-info" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Regular pharmacy plan</span></h3><p>' +
+                   esc(c.note || 'Your ' + label(k).toLowerCase() + ' medication is covered through your regular pharmacy plan at your usual copay.') + '</p></div>';
+          return;
+        }
+        var list = G.drugsFor(group, catalog, k);
+        cards += '<div class="g-card" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Buy from the manufacturer</span></h3><p>' + esc(G.shareText(c.cost_share)) + '</p><ul>' +
+          list.map(function(r){ return '<li><strong>' + esc(r.drug) + '</strong> <span class="g-gen">(' + esc(r.generic) + ')</span>: ' + esc(r.form) + ', from ' + esc(G.SOURCE_LABELS[r.source]) + '</li>'; }).join('') +
+          '</ul></div>';
+      });
+      el('coveredCards').innerHTML = cards;
+
+      // Sections that only make sense when something is bought from the
+      // manufacturer leave the page entirely otherwise.
+      var drop = [];
+      if(!records.length) drop.push('g-price', 'g-order', 'g-paid', 'g-refill');
+      else {
+        renderCalc(records, indOf, catalog, today);
+        renderOrder(records);
+        renderPaid(group, direct, records, indOf);
+        if(!renderRefill(records)) drop.push('g-refill');
+      }
+      drop.forEach(function(id){ var s = el(id); if(s) s.remove(); });
+
+      // letter the remaining sections A, B, C… and build the index
+      var idx = '';
+      Array.prototype.forEach.call(document.querySelectorAll('#gProgram .g-sec'), function(s, i){
+        var L = String.fromCharCode(65 + i);
+        s.querySelector('[data-ix]').textContent = L;
+        idx += '<li><a href="#' + s.id + '"><span>' + L + '</span>' + s.dataset.title + '</a></li>';
+      });
+      el('gIndex').innerHTML = idx;
+
+      wireEligibility();
+    }
+
+    // D. price calculator: drug -> form -> dose, one shared pricing function
+    function renderCalc(records, indOf, catalog, today){
+      var names = [];
+      records.forEach(function(r){ if(names.indexOf(r.drug) === -1) names.push(r.drug); });
+      var pickDrug = el('pickDrug'), pickForm = el('pickForm'), pickDose = el('pickDose'), out = el('quote');
+      var sel = { drug: null, rec: null, dose: null };
+
+      function chips(box, items, current, onPick){
+        box.innerHTML = items.map(function(it, i){
+          return '<button type="button" class="chip" aria-pressed="' + (it.key === current) + '" data-i="' + i + '">' + it.html + '</button>';
+        }).join('');
+        box.querySelectorAll('.chip').forEach(function(b){ b.addEventListener('click', function(){ onPick(items[+b.dataset.i].key); }); });
+      }
+      function drawDrugs(){
+        chips(pickDrug, names.map(function(n){
+          var r = records.filter(function(x){ return x.drug === n; })[0];
+          return { key: n, html: esc(n) + ' <small>' + esc(G.INDICATION_LABELS[r.indication_key]) + '</small>' };
+        }), sel.drug, function(n){
+          sel.drug = n; sel.rec = records.filter(function(x){ return x.drug === n; })[0]; sel.dose = sel.rec.doses[0].dose; draw();
+        });
+      }
+      function draw(){
+        drawDrugs();
+        var forms = records.filter(function(x){ return x.drug === sel.drug; });
+        chips(pickForm, forms.map(function(r){ return { key: r, html: esc(r.form) }; }), sel.rec, function(r){
+          sel.rec = r; if(!r.doses.some(function(d){ return d.dose === sel.dose; })) sel.dose = r.doses[0].dose; draw();
+        });
+        chips(pickDose, sel.rec.doses.map(function(d){ return { key: d.dose, html: esc(d.dose) }; }), sel.dose, function(d){ sel.dose = d; draw(); });
+        printQuote();
+      }
+      function conds(list){ return list && list.length ? '<ul class="g-conds">' + list.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : ''; }
+      function printQuote(){
+        var ind = indOf(sel.rec);
+        var q = G.quote(sel.rec, sel.dose, ind, today);
+        out.classList.remove('empty');
+        if(!q.eligible){ out.innerHTML = '<div class="q-head">Estimate</div><p>' + esc(q.reasons.join(' ')) + '</p>'; return; }
+        var cs = ind.cost_share || { type: 'none' };
+        var shareLbl = 'Your share' + (cs.type === 'percent' ? ' (' + (Math.round(cs.rate * 1000) / 10) + '%)' : '');
+        var h = '<div class="q-head">Estimate &middot; ' + esc(G.INDICATION_LABELS[sel.rec.indication_key]) + '</div>';
+        h += '<div class="q-drug">' + esc(q.drug) + ' ' + esc(q.dose) + '</div><div class="q-form">' + esc(q.form) + ' &middot; ' + esc(G.SOURCE_LABELS[sel.rec.source]) + '</div>';
+        h += '<div class="q-line q-price"><span>Estimated price <span class="per">a month</span></span><span class="v" data-price>' + money(q.drug_cost) + '</span></div>';
+        h += conds(q.conditions);
+        if(q.intro){
+          h += '<div class="q-intro"><div class="q-line"><span>Introductory price, until ' + esc(G.fmtDate(q.intro.ends)) + '</span><span class="v" data-intro-price>' + money(q.intro.price) + '</span></div>' +
+               conds(q.intro.conditions) +
+               '<div class="q-sub">At the introductory price: your share ' + money(q.intro.member_share) + ', your plan pays ' + money(q.intro.plan_pays) + '.</div></div>';
+        }
+        h += '<div class="q-rule"></div>';
+        h += '<div class="q-line"><span>' + shareLbl + '</span><span class="v" data-role="share">' + money(q.member_share) + '</span></div>';
+        h += '<div class="q-line q-plan"><span>Your plan pays</span><span class="v" data-role="plan">' + money(q.plan_pays) + '</span></div>';
+        h += '<p class="q-foot">' + esc(catalog.disclaimer || 'Estimated price. The manufacturer’s checkout price always governs.') +
+             (G.isISODate(catalog.effective_date) ? ' Prices checked ' + esc(G.fmtDate(catalog.effective_date)) + '.' : '') +
+             (sel.rec.source_url ? ' <a href="' + esc(sel.rec.source_url) + '" target="_blank" rel="noopener">Confirm on ' + esc(G.SOURCE_LABELS[sel.rec.source]) + ' &#8599;</a>' : '') + '</p>';
+        out.innerHTML = h;
+      }
+      drawDrugs();
+    }
+
+    // E. how to order, one card per manufacturer the group allows
+    function renderOrder(records){
+      var bySource = {};
+      records.forEach(function(r){ (bySource[r.source] = bySource[r.source] || []).push(r); });
+      var html = '';
+      Object.keys(bySource).forEach(function(s){
+        var src = G.SOURCE_LABELS[s] || s, links = {}, drugs = [];
+        bySource[s].forEach(function(r){ if(drugs.indexOf(r.drug) === -1) drugs.push(r.drug); if(r.source_url && !links[r.drug]) links[r.drug] = r.source_url; });
+        html += '<div class="g-card" data-source="' + esc(s) + '"><h3>' + esc(src) + ' <span class="g-tag">for ' + esc(drugs.join(', ')) + '</span></h3><ol class="g-steps">' +
+          '<li><span><strong>Create an account</strong>Sign up on ' + esc(src) + '.</span></li>' +
+          '<li><span><strong>Connect your prescriber</strong>Or use the site&rsquo;s telehealth option.</span></li>' +
+          '<li><span><strong>Choose self-pay (cash)</strong>Don&rsquo;t enter insurance: the self-pay price can&rsquo;t be combined with it.</span></li>' +
+          '<li><span><strong>Check out</strong>Pay with your own card.</span></li>' +
+          '<li><span><strong>Expect a refrigerated home delivery</strong>Refrigerate your medication when it arrives (follow the storage directions on the label).</span></li>' +
+          '<li><span><strong>Keep your order confirmation</strong>The manufacturer&rsquo;s name or logo must show on it for your claim.</span></li>' +
+          '</ol><p>' + Object.keys(links).map(function(n){ return '<a href="' + esc(links[n]) + '" target="_blank" rel="noopener">' + esc(n) + ' on ' + esc(src) + ' &#8599;</a>'; }).join(' &middot; ') + '</p></div>';
+      });
+      el('orderCards').innerHTML = html;
+    }
+
+    // F. get paid: Path A (reimbursement) only; Path B isn't built yet
+    function renderPaid(group, direct, records, indOf){
+      var reimb = direct.filter(function(k){ return group[k].payment_method === 'reimbursement'; });
+      var card = direct.filter(function(k){ return group[k].payment_method !== 'reimbursement'; });
+      if(card.length){
+        el('paidCard').hidden = false;
+        el('paidCard').innerHTML = card.map(function(k){
+          return '<div class="g-card" data-indication="' + k + '"><h3>' + G.INDICATION_LABELS[k] + '</h3><p>Your plan pays for this with a pre-funded card instead of paying you back. That option isn&rsquo;t available online yet. Please contact Maverick Administrators to get started.</p></div>';
+        }).join('');
+      }
+      if(!reimb.length){ el('paidReimb').remove(); return; }
+      var claimRecs = records.filter(function(r){ return reimb.indexOf(r.indication_key) !== -1; });
+      wireClaim(claimRecs, indOf);
+    }
+
+    function wireClaim(recs, indOf){
+      var cDrug = el('cDrug'), cDose = el('cDose'), cPaid = el('cPaid'), cAttest = el('cAttest'), cPreview = el('cPreview'), cSummary = el('cSummary');
+      cDrug.innerHTML = '<option value="">Choose…</option>' + recs.map(function(r, i){ return '<option value="' + i + '">' + esc(r.drug + ' · ' + r.form) + '</option>'; }).join('');
+      function rec(){ return cDrug.value === '' ? null : recs[+cDrug.value]; }
+      function fillDoses(){
+        var r = rec();
+        cDose.innerHTML = r ? r.doses.map(function(d){ return '<option>' + esc(d.dose) + '</option>'; }).join('') : '<option value="">Choose a medication first</option>';
+      }
+      function paid(){ var v = parseFloat(String(cPaid.value).replace(/[^0-9.]/g, '')); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : null; }
+      function update(){
+        cSummary.hidden = true;
+        cPreview.disabled = !(rec() && cDose.value && paid() !== null && cAttest.checked);
+      }
+      fillDoses();
+      cDrug.addEventListener('change', function(){ fillDoses(); update(); });
+      [cDose, cPaid, cAttest].forEach(function(x){ x.addEventListener('input', update); x.addEventListener('change', update); });
+      cPreview.addEventListener('click', function(){
+        var r = rec(); if(!r || cPreview.disabled) return;
+        var dose = r.doses.filter(function(d){ return d.dose === cDose.value; })[0];
+        var c = G.claim(paid(), dose.price, indOf(r).cost_share);
+        var h = 'You paid <strong>' + money(c.amount_paid) + '</strong>. Your share is <strong>' + money(c.member_share) + '</strong>. We will reimburse <strong>' + money(c.reimburse) + '</strong>.';
+        if(c.above_catalog) h += '<p class="g-pending">You paid more than the estimated price for this dose (' + money(dose.price) + '). In this demo, the amount above it isn&rsquo;t counted.</p>';
+        cSummary.innerHTML = h;
+        cSummary.hidden = false;
+      });
+      update();
+    }
+
+    // G. refill reminder: from the doses whose conditions carry a refill window
+    function renderRefill(records){
+      var rules = {};
+      records.forEach(function(r){
+        r.doses.forEach(function(d){
+          var days = G.refillDays(d);
+          if(!days) return;
+          var key = r.drug + '|' + days;
+          rules[key] = rules[key] || { drug: r.drug, days: days, doses: [] };
+          if(rules[key].doses.indexOf(d.dose) === -1) rules[key].doses.push(d.dose);
+        });
+      });
+      var list = Object.keys(rules).map(function(k){ return rules[k]; });
+      if(!list.length) return false;
+      el('refillRules').innerHTML = list.map(function(x){
+        var doses = x.doses.length > 1 ? x.doses.slice(0, -1).join(', ') + ' and ' + x.doses[x.doses.length - 1] : x.doses[0];
+        return '<p class="g-sub" data-refill-drug="' + esc(x.drug) + '">For <strong>' + esc(x.drug) + ' ' + esc(doses) + '</strong>, the lower price applies only if you refill within ' + x.days + ' days of your last fill. Missing that window moves you to a higher price.</p>';
+      }).join('');
+      var days = list[0].days, input = el('lastFill'), outp = el('refillOut');
+      input.addEventListener('change', function(){
+        if(!G.isISODate(input.value)){ outp.textContent = 'Enter the date of your last fill to see your refill deadline. Nothing is saved.'; return; }
+        var due = G.addDays(input.value, days), left = G.daysBetween(G.todayISO(), due);
+        outp.innerHTML = left >= 0
+          ? 'Order your next fill by <strong>' + esc(G.fmtDate(due)) + '</strong>. That&rsquo;s ' + left + ' day' + (left === 1 ? '' : 's') + ' from today.'
+          : 'It&rsquo;s been more than ' + days + ' days since that fill (the window closed on ' + esc(G.fmtDate(due)) + '), so the higher price may apply. Check the price before you order.';
+      });
+      return true;
+    }
+
+    // B. eligibility self-check
+    function wireEligibility(){
+      var box = el('eqResult'), dedQ = el('eqDedQ');
+      var CONTACT = ' Questions? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.';
+      function val(n){ var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : null; }
+      function check(){
+        var plan = val('eq-plan'), rx = val('eq-rx'), gov = val('eq-gov'), hdhp = val('eq-hdhp'), ded = val('eq-ded');
+        dedQ.hidden = hdhp !== 'yes';
+        var why = [];
+        if(plan === 'no') why.push('The GLP-1 Program is for members enrolled in their employer&rsquo;s medical plan.');
+        if(rx === 'no') why.push('You need a prescription first. Your prescriber can send it to the manufacturer&rsquo;s pharmacy, or you can use the telehealth option on the manufacturer&rsquo;s site.');
+        if(gov === 'yes') why.push('The manufacturers&rsquo; self-pay programs exclude Medicare, Medicaid and TRICARE members, so this program isn&rsquo;t available to you.');
+        if(hdhp === 'yes' && ded === 'no') why.push('Members on a high-deductible health plan can use this program once they&rsquo;ve met their plan&rsquo;s deductible. Until then, you&rsquo;re not eligible yet.');
+        var answered = plan && rx && gov && hdhp && (hdhp !== 'yes' || ded);
+        box.className = 'g-result';
+        if(why.length){
+          box.classList.add('no');
+          box.innerHTML = '<strong>You can&rsquo;t use the GLP-1 Program right now</strong><ul>' + why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul><p>' + CONTACT + '</p>';
+        } else if(answered && hdhp === 'unsure'){
+          box.innerHTML = '<strong>Check your plan type first</strong>Your plan materials say whether you&rsquo;re on a high-deductible health plan, or we can tell you.' + CONTACT;
+        } else if(answered){
+          box.classList.add('ok');
+          box.innerHTML = '<strong>You look eligible</strong>Next, check your price and how to order below.';
+        } else { box.hidden = true; return; }
+        box.hidden = false;
+      }
+      document.querySelectorAll('#g-eligible input[type="radio"]').forEach(function(r){ r.addEventListener('change', check); });
+    }
+  })();
+</script>
+</body>
+</html>

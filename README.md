@@ -32,10 +32,38 @@ works opened directly via `file://`.
    default page list in `tests/receipt-check.mjs`, then run `npm test`.
 - `data/drug-prices.json` — weekly price catalog, refreshed by
   `.github/workflows/update-drug-prices.yml` (scraper lives in `scraper/`)
+- `maverick-testing-environment.html` — a private demo tenant with made-up
+  data only. It is not an employer: it isn't in `COMPANIES`, and the landing
+  page opens it only for one exact demo code (see `DEMO_CODE` in
+  `index.html`). Hidden, not locked. It shows a "Test environment" banner
+  and never links to the real claim form.
+
+### GLP-1 Program (Phase 1, reimbursement only)
+
+- `glp1.html` — one shared page for every group, read as `glp1.html?co=<slug>`.
+  Any group the program isn't live for (unknown, `off`, future start date)
+  gets the identical neutral "not offered by your plan" page.
+- `data/glp1-config.json` — per-group settings keyed by tenant slug. A slug
+  that isn't listed is off; today only the demo tenant is on.
+- `data/glp1-prices.json` — the GLP-1 price list, **maintained by hand**.
+  Never automate it: the manufacturers' pages carry intro offers and
+  footnoted conditions that an automated pull gets wrong. Each dose has a
+  `price`, its `conditions`, and optionally an `intro_price` with
+  `intro_ends` (the intro hides itself after that date) and
+  `intro_conditions`.
+- `glp1.js` — the shared rules: the one pricing function used by both the
+  price calculator and the claim summary, plus the config checks. The
+  tenant pages use it to show their "GLP-1 Program" link only when their
+  group is live.
+- The claim screen on `glp1.html` is a demo. It sends nothing until the
+  claim intake is approved for prescriptions and receipts.
+- The eligibility check asks about HDHP deductibles itself. The spec
+  assumed an existing Cost Plus HDHP gate to reuse, but none exists in
+  this site; this stands in for it pending confirmation.
 
 ## Tests
 
-`npm test` runs three suites:
+`npm test` runs four suites:
 
 **Tenant parity** — asserts every portal file is structurally identical to
 `alkeme.html`, differing by exactly the four tenant lines above (each must
@@ -52,6 +80,15 @@ a new employer is covered automatically.
 One exception is outside the lookup's control: the program brand "Alkeme Rx
 Redirect", which the page must display, shares its first word with one
 employer, so the check sets the brand aside and can't vouch for that name.
+
+**GLP-1 Program** (`tests/glp1-check.mjs`) — over HTTP and `file://`: the
+price file's shape; the pricing math for every dose (member share + plan
+pays always equals the drug cost); only the exact demo code opens the demo
+tenant; real tenants show no GLP-1 link or banner; off and unknown groups
+get the identical page; diabetes-only, single-manufacturer and
+regular-plan groups; conditions beside every price; intro prices ending on
+time; the demo claim never sends anything; no reward, fee or "weight loss"
+wording.
 
 **Lookup / receipt end-to-end** — 29 assertions per portal file, run in
 headless Chromium against both a local HTTP server and `file://`:

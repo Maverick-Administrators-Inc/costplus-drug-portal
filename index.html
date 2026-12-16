@@ -449,6 +449,13 @@
     COMPANIES[slug].forEach(function(name){ ROUTES[normalize(name)] = slug; });
   });
 
+  // Private demo tenant: opens ONLY for this exact code (after the same trim
+  // every lookup gets), never through normalize()'s looser matching, so
+  // "10 606", "10606 Inc" or "１０６０６" stay ordinary misses. It is not an
+  // employer, so it stays out of COMPANIES. Hidden, not locked: it carries
+  // made-up data only.
+  var DEMO_CODE = '10606', DEMO_SLUG = 'maverick-testing-environment';
+
   var input = document.getElementById('lookup');
   var cta = document.getElementById('ctaBtn');
   var noMatch = document.getElementById('noMatch');
@@ -484,7 +491,7 @@
       }
       return;
     }
-    var slug = ROUTES[normalize(q)];
+    var slug = q === DEMO_CODE ? DEMO_SLUG : ROUTES[normalize(q)];
     if(!slug){ showNoMatch(); return; }
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     try{ sessionStorage.setItem('mvkArrive','1'); }catch(err){} // portal continues the wipe
