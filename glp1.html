@@ -12,7 +12,7 @@
 <style>
   /* One shared page for every group (?co=<slug>). Same paper-and-ink look as
      the member portal; the GLP-1 Program wears its own teal so it never reads
-     as a Cost Plus step, and never the reward gold. */
+     as a Cost Plus step. */
   :root{
     --ink:#25475e; --ink-2:#203E52; --ink-3:#1C3647;
     --bg:#EAEFF6; --panel:#ffffff; --paper:#FDFCF9;
@@ -99,44 +99,6 @@
   .g-card a{color:var(--glp-deep);font-weight:600;text-underline-offset:2px;}
   .g-info{border-left-color:var(--accent);}
 
-  /* chips: the portal's strength-chip style */
-  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-family:var(--font-ui);font-size:13.5px;font-weight:500;line-height:1.2;color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;}
-  @media (hover:hover){ .chip:hover{background:var(--glp-tint);border-color:var(--glp);} }
-  .chip[aria-pressed="true"]{background:var(--glp-tint);border-color:var(--glp);color:var(--glp-deep);font-weight:700;}
-  .chip small{font-size:11px;color:var(--muted);font-weight:500;}
-  .g-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
-  .g-pick-lbl{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
-  .g-pick-lbl span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--glp);color:#fff;font-size:10.5px;letter-spacing:0;}
-  .g-hint{font-size:13.5px;color:var(--faint);margin:0 0 18px;}
-
-  .g-calc{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:36px;align-items:start;}
-  @media (max-width:900px){ .g-calc{grid-template-columns:1fr;} }
-  /* the estimate prints like the portal's receipt: mono, ruled, tear-off foot */
-  .g-quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-md);padding:20px 22px 22px;font-family:var(--font-mono);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;}
-  .g-quote.empty{box-shadow:none;border:1.5px dashed color-mix(in srgb, var(--glp) 35%, var(--line));background:none;text-align:center;color:var(--faint);padding:46px 22px;font-weight:600;}
-  .q-head{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px;}
-  .q-drug{font-size:14.5px;font-weight:700;}
-  .q-form{color:var(--muted);font-family:var(--font-ui);font-size:12.5px;margin-bottom:12px;}
-  .q-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;}
-  .q-line .v{font-weight:700;white-space:nowrap;}
-  .q-price .v{font-family:var(--font-display);font-style:italic;font-size:30px;color:var(--glp-deep);}
-  .q-price .per{font-family:var(--font-ui);font-size:12px;color:var(--muted);font-style:normal;}
-  .g-conds{margin:4px 0 10px;padding:8px 10px 8px 26px;background:var(--glp-tint);border-radius:6px;font-family:var(--font-ui);font-size:12px;line-height:1.5;color:var(--text);}
-  .g-conds li{margin:2px 0;}
-  /* an active intro price: two columns, intro first; they stack on phones */
-  .q-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-  .q-col{padding:12px 12px 8px;border:1px solid var(--line);border-radius:6px;}
-  .q-col--intro{border:1.5px solid var(--glp);background:color-mix(in srgb, var(--glp) 4%, #fff);}
-  .q-col-lbl{margin:0 0 6px;font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--text);}
-  .q-col-lbl span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);}
-  .q-cols .q-price{flex-direction:column;align-items:flex-start;gap:0;}
-  .q-cols .q-price .v{font-size:28px;}
-  @media (max-width:640px){ .q-cols{grid-template-columns:1fr;} }
-  .q-rule{border-top:2px solid var(--text);margin:10px 0 8px;}
-  .q-plan .v{color:var(--glp-deep);}
-  .q-foot{margin:14px 0 0;font-family:var(--font-ui);font-size:11.5px;color:var(--muted);line-height:1.55;}
-  .q-foot a{color:var(--glp-deep);font-weight:600;}
-
   /* eligibility self-check */
   .g-q{border:0;margin:0 0 16px;padding:0;}
   .g-q legend{font-size:15.5px;font-weight:600;margin-bottom:8px;padding:0;}
@@ -179,11 +141,6 @@
   .g-submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);}
   .g-submit-row .btn{margin-top:0;}
   .g-submit-row p{margin:0;font-size:13px;color:var(--muted);}
-
-  .g-refill{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:10px;}
-  .g-refill .g-field{width:220px;}
-  .g-refill-out{flex:1;min-width:240px;font-size:15.5px;}
-  .g-refill-out strong{color:var(--glp-deep);}
 
   details.g-faq{border-bottom:1px solid var(--line);max-width:760px;}
   details.g-faq:first-of-type{border-top:1px solid var(--line);}
@@ -271,9 +228,9 @@
     <section class="g-hero" aria-labelledby="gTitle">
       <p class="eyebrow"><svg aria-hidden="true"><use href="#glp-pen"/></svg>Alkeme Rx Redirect &middot; Separate program</p>
       <h1 id="gTitle">GLP-1 Program</h1>
-      <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer at its self-pay price, and your plan pays for it.</p>
+      <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer as a self-pay patient. Your plan reimburses 100% of the cost of your GLP-1 medication.</p>
       <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus, and they have their own claim. Use this page for GLP-1 medications. The Cost Plus drug lookup doesn&rsquo;t include them.</span></div>
-      <a class="g-jump" id="gJump" href="#g-price">Price my medication &darr;</a>
+      <a class="g-jump" id="gJump" href="#g-order">How to order &darr;</a>
       <a class="g-back" id="gBack" href="index.html">&larr; Back to your member portal</a>
     </section>
 
@@ -306,23 +263,6 @@
       <div class="g-cards" id="coveredCards"></div>
     </section>
 
-    <section class="g-sec" id="g-price" data-title="Price my medication">
-      <p class="eyebrow"><span class="g-ix" data-ix></span>Price estimate</p>
-      <h2>Price my medication</h2>
-      <p class="g-sub">Pick your medication, then the form, then the dose. You&rsquo;ll see the estimated price, the conditions that come with it, your share and what your plan pays.</p>
-      <div class="g-calc">
-        <div>
-          <p class="g-pick-lbl"><span>1</span>Medication</p>
-          <div class="g-chips" id="pickDrug" role="group" aria-label="Medication"></div>
-          <p class="g-pick-lbl"><span>2</span>Form</p>
-          <div class="g-chips" id="pickForm" role="group" aria-label="Form"><p class="g-hint">Pick a medication first.</p></div>
-          <p class="g-pick-lbl"><span>3</span>Dose</p>
-          <div class="g-chips" id="pickDose" role="group" aria-label="Dose"><p class="g-hint">Pick a medication first.</p></div>
-        </div>
-        <div class="g-quote empty" id="quote" aria-live="polite">Your estimate prints here</div>
-      </div>
-    </section>
-
     <section class="g-sec" id="g-order" data-title="How to order">
       <p class="eyebrow"><span class="g-ix" data-ix></span>Ordering</p>
       <h2>How to order from the manufacturer</h2>
@@ -337,7 +277,7 @@
         <ol class="g-steps">
           <li><span><strong>Buy as a self-pay patient</strong>Pay at the manufacturer&rsquo;s checkout with your own card.</span></li>
           <li><span><strong>Submit a GLP-1 claim</strong>Include your name, email, member ID, employer, the drug and dose, the purchase date, the order number, the amount you paid, the manufacturer&rsquo;s order confirmation or receipt, and a copy of your prescription (or the manufacturer&rsquo;s prescription-received confirmation).</span></li>
-          <li><span><strong>We review it and pay you back</strong>Maverick reviews your claim and pays you what you paid minus your share, in the weekly payment run: ACH direct deposit, check or Tremendous.</span></li>
+          <li><span><strong>We review it and pay you back</strong>Maverick reviews your claim and reimburses 100% of the cost of your GLP-1 medication in the weekly payment run: ACH direct deposit, check or Tremendous.</span></li>
         </ol>
         <p class="g-pending">GLP-1 claims are separate from Cost Plus claims. Please don&rsquo;t use the Cost Plus claim form for a GLP-1 medication.</p>
 
@@ -365,7 +305,6 @@
           <label class="g-attest"><input type="checkbox" id="cAttest" /><span>I bought this medication as a self-pay (cash) patient. I did not use insurance for this purchase.</span></label>
           <button type="button" class="btn" id="cPreview" disabled>Preview my reimbursement</button>
           <div class="g-summary" id="cSummary" aria-live="polite" hidden></div>
-          <p class="g-pending" id="cRule">Pending confirmation: in this demo your share is figured on what you paid, counting no more than the estimated price for that dose.</p>
           <div class="g-submit-row">
             <button type="button" class="btn" id="cSubmit" disabled aria-disabled="true">Submit: demo only, nothing is sent</button>
             <p>Claims can&rsquo;t be submitted here yet.</p>
@@ -375,24 +314,13 @@
       <div class="g-cards" id="paidCard" hidden></div>
     </section>
 
-    <section class="g-sec" id="g-refill" data-title="Refill reminder">
-      <p class="eyebrow"><span class="g-ix" data-ix></span>Refills</p>
-      <h2>Refill on time to keep your price</h2>
-      <div id="refillRules"></div>
-      <div class="g-refill">
-        <div class="g-field"><label for="lastFill">Date of your last fill</label><input id="lastFill" type="date" autocomplete="off" /></div>
-        <p class="g-refill-out" id="refillOut" aria-live="polite">Enter the date of your last fill to see your refill deadline. Nothing is saved.</p>
-      </div>
-    </section>
-
     <section class="g-sec" id="g-faq" data-title="FAQ and contact">
       <p class="eyebrow"><span class="g-ix" data-ix></span>Questions</p>
       <h2>Common questions</h2>
       <details class="g-faq"><summary>Is this the same as Cost Plus Drugs?</summary><p>No. Cost Plus Drugs is a separate program for generic medications. GLP-1 medications are bought directly from the manufacturer, and they have their own claim. Use this page for GLP-1 questions, not the Cost Plus drug lookup.</p></details>
       <details class="g-faq"><summary>Can I use my insurance at the manufacturer&rsquo;s checkout?</summary><p>No. Buy as a self-pay (cash) patient. The manufacturer&rsquo;s self-pay price can&rsquo;t be combined with insurance, and you confirm this when you submit your claim.</p></details>
       <details class="g-faq"><summary>Who can&rsquo;t use this program?</summary><p>Members covered by Medicare, Medicaid or TRICARE, because the manufacturers&rsquo; self-pay programs exclude them. Members on a high-deductible health plan can use it once they&rsquo;ve met their plan&rsquo;s deductible.</p></details>
-      <details class="g-faq"><summary>Are the prices on this page guaranteed?</summary><p>No. They are estimates, checked by hand on the manufacturers&rsquo; websites. The manufacturer&rsquo;s checkout price always governs, and every price is shown with the conditions that apply to it.</p></details>
-      <details class="g-faq"><summary>Do GLP-1 fills earn a Savings Reward?</summary><p>No. GLP-1 medications are a separate program and don&rsquo;t earn the Cost Plus Savings Reward.</p></details>
+      <details class="g-faq"><summary>How much does my plan pay?</summary><p>Your plan reimburses 100% of the cost of your GLP-1 medication. You pay the manufacturer at checkout, then submit a GLP-1 claim and we pay you back.</p></details>
       <details class="g-faq"><summary>When will I be paid?</summary><p>Maverick reviews each claim and pays in the weekly payment run, by ACH direct deposit, check or Tremendous.</p></details>
       <p class="g-contact">Questions about the GLP-1 Program? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</p>
     </section>
@@ -420,14 +348,14 @@
       document.getElementById('testEnv').hidden = false;
     }
 
-    // Both files are always requested, whatever the slug, so the network
+    // The config is always requested, whatever the slug, so the network
     // traffic is the same for every visitor.
-    function getJSON(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error(url); return r.json(); }); }
-    Promise.all([getJSON('data/glp1-config.json'), getJSON('data/glp1-prices.json')])
-      .then(function(d){
-        var group = G.liveGroup(d[0], slug);
-        if(!group || !d[1] || !Array.isArray(d[1].drugs)) return off();
-        render(group, d[1]);
+    fetch('data/glp1-config.json')
+      .then(function(r){ if(!r.ok) throw new Error('config'); return r.json(); })
+      .then(function(config){
+        var group = G.liveGroup(config, slug);
+        if(!group) return off();
+        render(group);
         main.removeAttribute('aria-busy');
       })
       .catch(off);
@@ -436,60 +364,51 @@
     function el(id){ return document.getElementById(id); }
     var money = G.money;
 
-    function render(group, catalog){
-      var today = G.todayISO();
+    function render(group){
       var inds = G.offeredIndications(group);
       var direct = inds.filter(function(k){ return group[k].channel === 'manufacturer_direct'; });
-      var records = G.allDrugsFor(group, catalog);
+      var records = G.allDrugsFor(group);
       var label = function(k){ return G.INDICATION_LABELS[k]; };
-      var indOf = function(rec){ return group[rec.indication_key]; };
+      var regularNote = function(k){ return group[k].note || 'Your ' + label(k).toLowerCase() + ' medication is covered through your regular pharmacy plan at your usual copay.'; };
 
       el('gBack').href = encodeURIComponent(slug) + '.html';
       el('gProgram').hidden = false;
 
       // A. what the program is, said plainly per indication
-      var what = '<li>You buy directly from the manufacturer at its self-pay (cash) price, not through insurance. Manufacturer self-pay prices can&rsquo;t be combined with insurance.</li>';
+      var what = '<li>You buy directly from the manufacturer as a self-pay (cash) patient, not through insurance. Manufacturer self-pay prices can&rsquo;t be combined with insurance.</li>';
       inds.forEach(function(k){
         var c = group[k];
         if(c.channel === 'regular_plan'){
-          what += '<li><strong>' + label(k) + ':</strong> stays on your regular pharmacy plan. ' + esc(c.note || 'Your ' + label(k).toLowerCase() + ' medication is covered through your regular pharmacy plan at your usual copay.') + '</li>';
+          what += '<li><strong>' + label(k) + ':</strong> stays on your regular pharmacy plan. ' + esc(regularNote(k)) + '</li>';
         } else {
           var srcs = (c.sources || []).map(function(s){ return G.SOURCE_LABELS[s]; }).filter(Boolean).join(' or ');
           var pay = c.payment_method === 'reimbursement' ? 'You pay at checkout, then send us your receipt and we pay you back. ' : '';
-          what += '<li><strong>' + label(k) + ':</strong> buy from ' + esc(srcs) + '. ' + pay + esc(G.shareText(c.cost_share)) +
+          what += '<li><strong>' + label(k) + ':</strong> buy from ' + esc(srcs) + '. ' + pay + esc(G.REIMBURSE_TEXT) +
                   (typeof c.fills_per_year === 'number' ? ' Up to ' + c.fills_per_year + ' fills a year.' : '') + '</li>';
         }
       });
-      what += '<li><strong>No Savings Reward on GLP-1 fills.</strong> Your plan pays its share of the price, and nothing is paid on top.</li>';
       el('whatList').innerHTML = what;
 
-      // C. what's covered (regular_plan shows the information card, no prices)
+      // C. what's covered (regular_plan shows the information card)
       var cards = '';
       inds.forEach(function(k){
-        var c = group[k];
-        if(c.channel === 'regular_plan'){
-          cards += '<div class="g-card g-info" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Regular pharmacy plan</span></h3><p>' +
-                   esc(c.note || 'Your ' + label(k).toLowerCase() + ' medication is covered through your regular pharmacy plan at your usual copay.') + '</p></div>';
+        if(group[k].channel === 'regular_plan'){
+          cards += '<div class="g-card g-info" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Regular pharmacy plan</span></h3><p>' + esc(regularNote(k)) + '</p></div>';
           return;
         }
-        var list = G.drugsFor(group, catalog, k);
-        cards += '<div class="g-card" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Buy from the manufacturer</span></h3><p>' + esc(G.shareText(c.cost_share)) + '</p><ul>' +
-          list.map(function(r){ return '<li><strong>' + esc(r.drug) + '</strong> <span class="g-gen">(' + esc(r.generic) + ')</span>: ' + esc(r.form) + ', from ' + esc(G.SOURCE_LABELS[r.source]) + '</li>'; }).join('') +
+        cards += '<div class="g-card" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Buy from the manufacturer</span></h3><p>' + esc(G.REIMBURSE_TEXT) + '</p><ul>' +
+          G.drugsFor(group, k).map(function(r){ return '<li><strong>' + esc(r.drug) + '</strong> <span class="g-gen">(' + esc(r.generic) + ')</span>: ' + esc(r.form) + ', from ' + esc(G.SOURCE_LABELS[r.source]) + '</li>'; }).join('') +
           '</ul></div>';
       });
       el('coveredCards').innerHTML = cards;
 
       // Sections that only make sense when something is bought from the
       // manufacturer leave the page entirely otherwise.
-      var drop = [];
-      if(!records.length){ drop.push('g-price', 'g-order', 'g-paid', 'g-refill'); el('gJump').remove(); }
+      if(!records.length){ ['g-order', 'g-paid'].forEach(function(id){ el(id).remove(); }); el('gJump').remove(); }
       else {
-        renderCalc(records, indOf, catalog, today);
         renderOrder(records);
-        renderPaid(group, direct, records, indOf);
-        if(!renderRefill(records)) drop.push('g-refill');
+        renderPaid(group, direct, records);
       }
-      drop.forEach(function(id){ var s = el(id); if(s) s.remove(); });
 
       // letter the remaining sections A, B, C… and build the index
       var idx = '';
@@ -503,82 +422,14 @@
       wireEligibility();
     }
 
-    // D. price calculator: drug -> form -> dose, one shared pricing function
-    function renderCalc(records, indOf, catalog, today){
-      var names = [];
-      records.forEach(function(r){ if(names.indexOf(r.drug) === -1) names.push(r.drug); });
-      var pickDrug = el('pickDrug'), pickForm = el('pickForm'), pickDose = el('pickDose'), out = el('quote');
-      var sel = { drug: null, rec: null, dose: null };
-
-      function chips(box, items, current, onPick){
-        box.innerHTML = items.map(function(it, i){
-          return '<button type="button" class="chip" aria-pressed="' + (it.key === current) + '" data-i="' + i + '">' + it.html + '</button>';
-        }).join('');
-        box.querySelectorAll('.chip').forEach(function(b){ b.addEventListener('click', function(){ onPick(items[+b.dataset.i].key); }); });
-      }
-      function drawDrugs(){
-        chips(pickDrug, names.map(function(n){
-          var r = records.filter(function(x){ return x.drug === n; })[0];
-          return { key: n, html: esc(n) + ' <small>' + esc(G.INDICATION_LABELS[r.indication_key]) + '</small>' };
-        }), sel.drug, function(n){
-          sel.drug = n; sel.rec = records.filter(function(x){ return x.drug === n; })[0]; sel.dose = sel.rec.doses[0].dose; draw();
-        });
-      }
-      function draw(){
-        drawDrugs();
-        var forms = records.filter(function(x){ return x.drug === sel.drug; });
-        chips(pickForm, forms.map(function(r){ return { key: r, html: esc(r.form) }; }), sel.rec, function(r){
-          sel.rec = r; if(!r.doses.some(function(d){ return d.dose === sel.dose; })) sel.dose = r.doses[0].dose; draw();
-        });
-        chips(pickDose, sel.rec.doses.map(function(d){ return { key: d.dose, html: esc(d.dose) }; }), sel.dose, function(d){ sel.dose = d; draw(); });
-        printQuote();
-      }
-      function conds(list){ return list && list.length ? '<ul class="g-conds">' + list.map(function(c){ return '<li>' + esc(G.humanDates(c)) + '</li>'; }).join('') + '</ul>' : ''; }
-      // one price column: the price with its conditions right under it, then
-      // the member's share and what the plan pays at that price
-      function column(o){
-        return '<div class="q-col' + (o.cls ? ' ' + o.cls : '') + '">' +
-          (o.label ? '<p class="q-col-lbl">' + o.label + (o.sub ? '<span>' + o.sub + '</span>' : '') + '</p>' : '') +
-          '<div class="q-line q-price"><span>Estimated price <span class="per">a month</span></span><span class="v" ' + o.attr + '>' + money(o.price) + '</span></div>' +
-          conds(o.conditions) + '<div class="q-rule"></div>' +
-          '<div class="q-line"><span>' + o.shareLbl + '</span><span class="v" data-role="' + o.role + 'share">' + money(o.share) + '</span></div>' +
-          '<div class="q-line q-plan"><span>Your plan pays</span><span class="v" data-role="' + o.role + 'plan">' + money(o.plan) + '</span></div></div>';
-      }
-      function printQuote(){
-        var ind = indOf(sel.rec);
-        var q = G.quote(sel.rec, sel.dose, ind, today);
-        out.classList.remove('empty');
-        if(!q.eligible){ out.innerHTML = '<div class="q-head">Estimate</div><p>' + esc(q.reasons.join(' ')) + '</p>'; return; }
-        var cs = ind.cost_share || { type: 'none' };
-        var shareLbl = cs.type === 'percent' ? 'Your share (' + (Math.round(cs.rate * 1000) / 10) + '%)' : cs.type === 'none' ? 'Your share (none)' : 'Your share';
-        var h = '<div class="q-head">Estimate &middot; ' + esc(G.INDICATION_LABELS[sel.rec.indication_key]) + '</div>';
-        h += '<div class="q-drug">' + esc(q.drug) + ' ' + esc(q.dose) + '</div><div class="q-form">' + esc(q.form) + ' &middot; ' + esc(G.SOURCE_LABELS[sel.rec.source]) + '</div>';
-        var regular = { attr: 'data-price', price: q.drug_cost, conditions: q.conditions, share: q.member_share, plan: q.plan_pays, role: '', shareLbl: shareLbl };
-        if(q.intro){
-          // while the intro price runs it is what a new patient pays first, so it leads
-          regular.label = 'After that';
-          h += '<div class="q-cols">' + column({ cls: 'q-col--intro', label: 'First 2 fills (new patients)', sub: 'Until ' + esc(G.fmtDate(q.intro.ends)),
-                 attr: 'data-intro-price', price: q.intro.price, conditions: q.intro.conditions, share: q.intro.member_share, plan: q.intro.plan_pays, role: 'intro-', shareLbl: shareLbl }) +
-               column(regular) + '</div>';
-        } else h += column(regular);
-        // the price file's disclaimer carries the review date; add it only if it doesn't
-        var foot = catalog.disclaimer || 'Estimated price. The manufacturer’s checkout price always governs.';
-        if(G.isISODate(catalog.effective_date) && foot.indexOf(catalog.effective_date) === -1) foot += ' Prices checked ' + catalog.effective_date + '.';
-        h += '<p class="q-foot">' + esc(G.humanDates(foot)) +
-             (sel.rec.source_url ? ' <a href="' + esc(sel.rec.source_url) + '" target="_blank" rel="noopener">Confirm on ' + esc(G.SOURCE_LABELS[sel.rec.source]) + ' &#8599;</a>' : '') + '</p>';
-        out.innerHTML = h;
-      }
-      drawDrugs();
-    }
-
-    // E. how to order, one card per manufacturer the group allows
+    // D. how to order, one card per manufacturer the group allows
     function renderOrder(records){
       var bySource = {};
       records.forEach(function(r){ (bySource[r.source] = bySource[r.source] || []).push(r); });
       var html = '';
       Object.keys(bySource).forEach(function(s){
         var src = G.SOURCE_LABELS[s] || s, links = {}, drugs = [];
-        bySource[s].forEach(function(r){ if(drugs.indexOf(r.drug) === -1) drugs.push(r.drug); if(r.source_url && !links[r.drug]) links[r.drug] = r.source_url; });
+        bySource[s].forEach(function(r){ if(drugs.indexOf(r.drug) === -1) drugs.push(r.drug); if(r.url && !links[r.drug]) links[r.drug] = r.url; });
         html += '<div class="g-card" data-source="' + esc(s) + '"><h3>' + esc(src) + ' <span class="g-tag">for ' + esc(drugs.join(', ')) + '</span></h3><ol class="g-steps">' +
           '<li><span><strong>Create an account</strong>Sign up on ' + esc(src) + '.</span></li>' +
           '<li><span><strong>Connect your prescriber</strong>Or use the site&rsquo;s telehealth option.</span></li>' +
@@ -591,28 +442,27 @@
       el('orderCards').innerHTML = html;
     }
 
-    // F. get paid: Path A (reimbursement) only; Path B isn't built yet
-    function renderPaid(group, direct, records, indOf){
+    // E. get paid: Path A (reimbursement) only; Path B isn't built yet
+    function renderPaid(group, direct, records){
       var reimb = direct.filter(function(k){ return group[k].payment_method === 'reimbursement'; });
       var card = direct.filter(function(k){ return group[k].payment_method !== 'reimbursement'; });
       if(card.length){
         el('paidCard').hidden = false;
         el('paidCard').innerHTML = card.map(function(k){
-          return '<div class="g-card" data-indication="' + k + '"><h3>' + G.INDICATION_LABELS[k] + '</h3><p>Your plan pays for this with a pre-funded card instead of paying you back. That option isn&rsquo;t available online yet. Please contact Maverick Administrators to get started.</p></div>';
+          return '<div class="g-card" data-indication="' + k + '"><h3>' + G.INDICATION_LABELS[k] + '</h3><p>Your plan pays 100% of the cost of your GLP-1 medication with a pre-funded card instead of paying you back. That option isn&rsquo;t available online yet. Please contact Maverick Administrators to get started.</p></div>';
         }).join('');
       }
       if(!reimb.length){ el('paidReimb').remove(); return; }
-      var claimRecs = records.filter(function(r){ return reimb.indexOf(r.indication_key) !== -1; });
-      wireClaim(claimRecs, indOf);
+      wireClaim(records.filter(function(r){ return reimb.indexOf(r.indication_key) !== -1; }));
     }
 
-    function wireClaim(recs, indOf){
+    function wireClaim(recs){
       var cDrug = el('cDrug'), cDose = el('cDose'), cPaid = el('cPaid'), cAttest = el('cAttest'), cPreview = el('cPreview'), cSummary = el('cSummary');
       cDrug.innerHTML = '<option value="">Choose…</option>' + recs.map(function(r, i){ return '<option value="' + i + '">' + esc(r.drug + ' · ' + r.form) + '</option>'; }).join('');
       function rec(){ return cDrug.value === '' ? null : recs[+cDrug.value]; }
       function fillDoses(){
         var r = rec();
-        cDose.innerHTML = r ? r.doses.map(function(d){ return '<option>' + esc(d.dose) + '</option>'; }).join('') : '<option value="">Choose a medication first</option>';
+        cDose.innerHTML = r ? r.doses.map(function(d){ return '<option>' + esc(d) + '</option>'; }).join('') : '<option value="">Choose a medication first</option>';
       }
       // a plain positive amount ("449", "449.00", "$1,049.50"); zero, negative
       // or anything that isn't a number is rejected with a message
@@ -632,47 +482,14 @@
       fillDoses();
       cDrug.addEventListener('change', function(){ fillDoses(); update(); });
       [cDose, cPaid, cAttest].forEach(function(x){ x.addEventListener('input', update); x.addEventListener('change', update); });
+      // 100% reimbursement: the member gets back exactly what they paid
       cPreview.addEventListener('click', function(){
-        var r = rec(); if(!r || cPreview.disabled) return;
-        var dose = r.doses.filter(function(d){ return d.dose === cDose.value; })[0];
-        var c = G.claim(paid(), dose.price, indOf(r).cost_share);
-        var h = 'You paid <strong>' + money(c.amount_paid) + '</strong>. Your share is <strong>' + money(c.member_share) + '</strong>. We will reimburse <strong>' + money(c.reimburse) + '</strong>.';
-        if(c.above_catalog) h += '<p class="g-pending">You paid more than the estimated price for this dose (' + money(dose.price) + '). In this demo, the amount above it isn&rsquo;t counted.</p>';
-        cSummary.innerHTML = h;
+        if(!rec() || cPreview.disabled) return;
+        var amount = money(paid());
+        cSummary.innerHTML = 'You paid <strong>' + amount + '</strong>. ' + esc(G.REIMBURSE_TEXT) + ' We will reimburse <strong>' + amount + '</strong>.';
         cSummary.hidden = false;
       });
       update();
-    }
-
-    // G. refill reminder: from the doses whose conditions carry a refill window
-    function renderRefill(records){
-      var rules = {};
-      records.forEach(function(r){
-        r.doses.forEach(function(d){
-          var days = G.refillDays(d);
-          if(!days) return;
-          var key = r.drug + '|' + days;
-          rules[key] = rules[key] || { drug: r.drug, days: days, doses: [] };
-          if(rules[key].doses.indexOf(d.dose) === -1) rules[key].doses.push(d.dose);
-        });
-      });
-      var list = Object.keys(rules).map(function(k){ return rules[k]; });
-      if(!list.length) return false;
-      el('refillRules').innerHTML = list.map(function(x){
-        var doses = x.doses.length > 1 ? x.doses.slice(0, -1).join(', ') + ' and ' + x.doses[x.doses.length - 1] : x.doses[0];
-        return '<p class="g-sub" data-refill-drug="' + esc(x.drug) + '">For <strong>' + esc(x.drug) + ' ' + esc(doses) + '</strong>, the lower price applies only if you refill within ' + x.days + ' days of your last fill. Missing that window moves you to a higher price.</p>';
-      }).join('');
-      var days = list[0].days, input = el('lastFill'), outp = el('refillOut');
-      input.max = G.todayISO();
-      input.addEventListener('change', function(){
-        if(!G.isISODate(input.value)){ outp.textContent = 'Enter the date of your last fill to see your refill deadline. Nothing is saved.'; return; }
-        if(input.value > G.todayISO()){ outp.textContent = 'That date is in the future. Enter the date of your last fill.'; return; }
-        var due = G.addDays(input.value, days), left = G.daysBetween(G.todayISO(), due);
-        outp.innerHTML = left >= 0
-          ? 'Order your next fill by <strong>' + esc(G.fmtDate(due)) + '</strong>. That&rsquo;s ' + left + ' day' + (left === 1 ? '' : 's') + ' from today.'
-          : 'It&rsquo;s been more than ' + days + ' days since that fill (the window closed on ' + esc(G.fmtDate(due)) + '), so the higher price may apply. Check the price before you order.';
-      });
-      return true;
     }
 
     // B. eligibility self-check
@@ -697,7 +514,7 @@
           box.innerHTML = '<strong>Check your plan type first</strong>Your plan materials say whether you&rsquo;re on a high-deductible health plan, or we can tell you.' + CONTACT;
         } else if(answered){
           box.classList.add('ok');
-          box.innerHTML = '<strong>You look eligible</strong>Next, check your price and how to order below.';
+          box.innerHTML = '<strong>You look eligible</strong>Next, see how to order and how you get paid back below.';
         } else { box.hidden = true; return; }
         box.hidden = false;
       }

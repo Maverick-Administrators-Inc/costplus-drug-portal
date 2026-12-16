@@ -45,16 +45,13 @@ works opened directly via `file://`.
   gets the identical neutral "not offered by your plan" page.
 - `data/glp1-config.json` — per-group settings keyed by tenant slug. A slug
   that isn't listed is off; today only the demo tenant is on.
-- `data/glp1-prices.json` — the GLP-1 price list, **maintained by hand**.
-  Never automate it: the manufacturers' pages carry intro offers and
-  footnoted conditions that an automated pull gets wrong. Each dose has a
-  `price`, its `conditions`, and optionally an `intro_price` with
-  `intro_ends` (the intro hides itself after that date) and
-  `intro_conditions`.
-- `glp1.js` — the shared rules: the one pricing function used by both the
-  price calculator and the claim summary, plus the config checks. The
-  tenant pages use it to show their "GLP-1 Program" link only when their
-  group is live.
+- The plan reimburses 100% of the cost of a GLP-1 medication, so the
+  program shows no prices and there is no member share. There is no GLP-1
+  price file.
+- `glp1.js` — the shared rules: the config checks and the list of GLP-1
+  medications (names, forms and doses only, no prices) bought from the
+  manufacturer. The tenant pages use it to show their "GLP-1 Program" link
+  only when their group is live.
 - The claim screen on `glp1.html` is a demo. It sends nothing until the
   claim intake is approved for prescriptions and receipts.
 - The eligibility check asks about HDHP deductibles itself. The spec
@@ -82,13 +79,13 @@ Redirect", which the page must display, shares its first word with one
 employer, so the check sets the brand aside and can't vouch for that name.
 
 **GLP-1 Program** (`tests/glp1-check.mjs`) — over HTTP and `file://`: the
-price file's shape; the pricing math for every dose (member share + plan
-pays always equals the drug cost); only the exact demo code opens the demo
-tenant; real tenants show no GLP-1 link or banner; off and unknown groups
-get the identical page; diabetes-only, single-manufacturer and
-regular-plan groups; conditions beside every price; intro prices ending on
-time; the demo claim never sends anything; no reward, fee or "weight loss"
-wording.
+config and the medication list hold no price or cost-share field; only the
+exact demo code opens the demo tenant; real tenants show no GLP-1 link or
+banner; off and unknown groups get the identical page; diabetes-only,
+single-manufacturer and regular-plan groups; no price list, no dollar
+amount and no reward wording on the page; the 100% reimbursement wording;
+the demo claim reimburses what was paid and never sends anything; no fee or
+"weight loss" wording.
 
 **Lookup / receipt end-to-end** — 29 assertions per portal file, run in
 headless Chromium against both a local HTTP server and `file://`:
