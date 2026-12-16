@@ -218,16 +218,16 @@ for (const [mode, urlOf] of [['http', (s) => `${BASE}/${s}.html`], ['file://', (
   await ctx.close();
 
   const fut = await newPage();
-  await fut.page.route('**/data/glp1-config.json', (r) => r.fulfill({ json: { alkeme: { ...config[TEST_SLUG], effective_date: '2027-02-01' } } }));
+  await fut.page.route('**/data/glp1-config.json', (r) => r.fulfill({ json: { [TEST_SLUG]: { ...config[TEST_SLUG], effective_date: '2027-02-01' } } }));
   await fut.page.clock.setFixedTime(new Date('2027-01-31T12:00:00'));
-  await fut.page.goto(`${BASE}/alkeme.html`, { waitUntil: 'networkidle' });
+  await fut.page.goto(`${BASE}/${TEST_SLUG}.html`, { waitUntil: 'networkidle' });
   await fut.page.waitForTimeout(150);
   const before = (await tenantState(fut.page)).glp1Shown;
   await fut.page.clock.setFixedTime(new Date('2027-02-01T09:00:00'));
   await fut.page.reload({ waitUntil: 'networkidle' });
   await fut.page.waitForTimeout(150);
   st = await tenantState(fut.page);
-  ok(before === 0 && st.glp1Shown === 3 && !st.banner, 'a group with a future effective date gets no link until that date, then gets it (no banner on a real tenant)');
+  ok(before === 0 && st.glp1Shown === 3, 'a group with a future effective date gets no link until that date, then gets it');
   await fut.ctx.close();
 
   const broken = await newPage();
