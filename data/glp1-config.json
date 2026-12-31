@@ -14,5 +14,19 @@
       "payment_method": "reimbursement",
       "fills_per_year": null
     }
+  },
+  "verita-global": {
+    "level": "diabetes_and_weight",
+    "effective_date": "2027-01-01",
+    "diabetes": {
+      "channel": "regular_plan",
+      "note": "Diabetes GLP-1 medications stay on your regular pharmacy plan at your current copays."
+    },
+    "weight_management": {
+      "channel": "manufacturer_direct",
+      "sources": ["lilly_direct"],
+      "payment_method": "reimbursement",
+      "fills_per_year": null
+    }
   }
 }

@@ -15,6 +15,8 @@
 //                no percentage; the exact reimbursement wording
 //   [claim]      the claim button opens the shared form in a new tab for a real
 //                group, and is disabled with no link for the test tenant
+//   [launch]     Verita: nothing on 2026-12-31, the program on 2027-01-01 with
+//                LillyDirect weight management only; every other employer off
 //   [rules]      eligibility self-check, jump button, contact, self-pay
 //   [phone]      the test banner and the section chips at 390 px
 //
@@ -26,6 +28,7 @@ import { serve } from './serve.mjs';
 const ROOT = new URL('../', import.meta.url);
 const TEST_SLUG = 'maverick-testing-environment';
 const CLAIM_FORM = 'https://su007.share-na2.hsforms.com/2JD5rjAvZQgywDqKeLq1GUQ';
+const LIVE = { 'verita-global': '2027-01-01' }; // real groups with the program, and their start date
 const TODAY = new Date('2026-12-16T12:00:00');
 const REIMBURSE = 'After you buy, submit your claim and Maverick reimburses you according to your plan.';
 const STEP3 = 'Maverick reviews your claim and reimburses on a weekly payment run via Tremendous or Check.';
@@ -84,6 +87,7 @@ const formLinks = files['glp1.html'].match(/https?:[^'"\s]*(hsforms|hubspot)[^'"
 ok(formLinks.join() === CLAIM_FORM && !/<form[\s>]/i.test(files['glp1.html']) && !/hsforms|hubspot/i.test(files['glp1.js']), 'glp1.html has no <form> of its own and names the shared claim form exactly once');
 // CSS needs percentages; nothing else in these files does, comments included.
 const PERCENT = /\d\s*(%|&percnt;|&#37;|percent\b)/gi;
+const PERCENT_ANY = /%|\bpercent/i;
 const srcPercent = Object.entries(files).flatMap(([f, t]) => (t.replace(/<style>[\s\S]*?<\/style>/, '').match(PERCENT) || []).map((m) => `${f}: ${m}`));
 ok(srcPercent.length === 0, `no "100%" or any other percentage in glp1.html (styles aside), glp1.js or the config, comments included${srcPercent.length ? ' — ' + srcPercent.join(', ') : ''}`);
 const srcReward = Object.entries(files).flatMap(([f, t]) => (t.match(REWARD_WORDS) || []).map((m) => `${f}: ${m}`));
@@ -93,7 +97,10 @@ ok(srcPrice.length === 0, `no price-list wording anywhere in the GLP-1 files${sr
 const drugNames = [...new Set(G.DRUGS.map((r) => r.drug.split(/\s+/)[0]))];
 const named = drugNames.filter((n) => files['glp1.html'].includes(n));
 ok(named.length === 0, `glp1.html source names no drug (every drug comes from glp1.js)${named.length ? ' — found ' + named.join(', ') : ''}`);
-ok(REAL.every((s) => G.liveGroup(config, s, '2099-12-31') === null), `GLP-1 is off for every real tenant (${REAL.length}), today and later`);
+const OFF = REAL.filter((s) => !(s in LIVE));
+ok(OFF.length === REAL.length - Object.keys(LIVE).length && OFF.every((s) => G.liveGroup(config, s, '2099-12-31') === null), `GLP-1 is off for the other ${OFF.length} real tenants, today and later`);
+ok(Object.keys(config).sort().join() === [TEST_SLUG, ...Object.keys(LIVE)].sort().join(), `the config lists only ${Object.keys(config).join(', ')}`);
+ok(Object.entries(LIVE).every(([s, d]) => config[s].effective_date === d), 'each live group has its agreed start date');
 ok(G.liveGroup(config, TEST_SLUG, '2026-12-16') !== null, 'GLP-1 is on for the test tenant');
 
 const { server, port } = await serve();
@@ -411,6 +418,58 @@ const opensRealForm = (c) => c.n === 1 && c.tag === 'A' && c.href === CLAIM_FORM
   const all = (await v.page.evaluate(() => document.getElementById('gProgram').textContent)).replace(/’/g, "'");
   ok(!/their own claim|separate from Cost Plus claims|don't use the Cost Plus claim form/i.test(all), 'nothing says GLP-1 has its own claim form');
   await v.ctx.close();
+}
+
+// ---------------------------------------------------------------- [launch]
+{
+  console.log('\n[launch] Verita goes live on 2027-01-01, nobody else does');
+  const VERITA = 'verita-global';
+  const EVE = new Date('2026-12-31T23:59:00'), DAY1 = new Date('2027-01-01T00:01:00');
+  const portal = async (slug, when) => {
+    const { ctx, page } = await newPage();
+    await page.clock.setFixedTime(when);
+    await page.goto(`${BASE}/${slug}.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(150);
+    const st = await tenantState(page);
+    await ctx.close();
+    return st;
+  };
+  let st = await portal(VERITA, EVE);
+  ok(st.glp1Shown === 0, 'portal, 2026-12-31 at 23:59: no GLP-1 link');
+  const eve = await glp1Page(VERITA, { when: EVE }), unknown = await glp1Page('no-such-group', { when: EVE });
+  const [a, b] = [await snapshot(eve.page), await snapshot(unknown.page)];
+  ok(a.off && !a.program && a.body === b.body, 'GLP-1 page, 2026-12-31: the neutral page, identical to an unknown group');
+  await eve.ctx.close(); await unknown.ctx.close();
+
+  st = await portal(VERITA, DAY1);
+  ok(st.glp1Shown === 3 && st.links.every((h) => h === `glp1.html?co=${VERITA}`) && !st.banner && st.ticketHref === CLAIM_FORM, 'portal, 2027-01-01: the three GLP-1 links show, no test banner, the Cost Plus ticket intact');
+  ok(st.scopes.join('|') === 'Weight management|weight management|weight management', `the portal cards name weight management only (${st.scopes.join(' / ')})`);
+
+  const v = await glp1Page(VERITA, { when: DAY1 });
+  const s = await snapshot(v.page);
+  ok(s.program && !s.off && await v.page.locator('#testEnv').isHidden(), 'GLP-1 page, 2027-01-01: the program shows, no test banner');
+  const names = await coveredNames(v.page);
+  const expect = [...new Set(G.DRUGS.filter((r) => r.indication_key === 'weight_management' && r.source === 'lilly_direct').map((r) => r.drug))];
+  const sources = await v.page.$$eval('#orderCards [data-source]', (c) => c.map((x) => x.dataset.source));
+  const absent = [...new Set(G.DRUGS.map((r) => r.drug.split(' ')[0]))].filter((n) => !expect.includes(n) && s.body.includes(n));
+  ok(JSON.stringify(names) === JSON.stringify(expect) && sources.join() === 'lilly_direct' && !/novocare/i.test(s.body) && absent.length === 0, `weight management from LillyDirect only (${names.join(', ')})${absent.length ? ' — also found ' + absent.join(', ') : ''}`);
+  const NOTE = 'Diabetes GLP-1 medications stay on your regular pharmacy plan at your current copays.';
+  const info = await v.page.innerText('.g-info[data-indication="diabetes"]');
+  const line = (await v.page.$$eval('#whatList li', (l) => l.map((x) => x.innerText))).find((x) => /^Diabetes/.test(x));
+  ok(info.includes(NOTE) && line === NOTE, `diabetes stays on the regular plan, said once per line: "${line}"`);
+  ok(opensRealForm(await claimState(v.page)), 'the claim button opens the real form in a new tab');
+  ok(!PERCENT_ANY.test(s.text) && !/\$\s?\d/.test(s.text), 'no percentage and no dollar amount on the page');
+  await v.ctx.close();
+
+  const on = [];
+  for (const slug of OFF) {
+    if ((await portal(slug, DAY1)).glp1Shown) on.push(`${slug} portal`);
+    const p = await glp1Page(slug, { when: DAY1 });
+    const x = await snapshot(p.page);
+    if (!x.off || x.program) on.push(`${slug} GLP-1 page`);
+    await p.ctx.close();
+  }
+  ok(on.length === 0, `2027-01-01: the other ${OFF.length} employers stay off, portal and GLP-1 page${on.length ? ' — on: ' + on.join(', ') : ''}`);
 }
 
 // ---------------------------------------------------------------- [rules]

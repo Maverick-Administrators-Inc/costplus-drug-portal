@@ -44,7 +44,9 @@ works opened directly via `file://`.
   Any group the program isn't live for (unknown, `off`, future start date)
   gets the identical neutral "not offered by your plan" page.
 - `data/glp1-config.json` — per-group settings keyed by tenant slug. A slug
-  that isn't listed is off; today only the demo tenant is on.
+  that isn't listed is off. On: the demo tenant, and `verita-global` from
+  2027-01-01 (weight management through LillyDirect; diabetes stays on the
+  regular pharmacy plan). Dates are read from the member's device.
 - What the plan reimburses is different for every group, so the page never
   states a percentage, a price or a member share: members are reimbursed
   "according to your plan". There is no GLP-1 price file. Never put a group's
@@ -87,7 +89,8 @@ banner; off and unknown groups get the identical page; diabetes-only,
 single-manufacturer and regular-plan groups; no price list, no dollar
 amount, no percentage and no reward wording on the page; the exact
 reimbursement wording; the claim button opens the shared form for a real group
-and never for the demo tenant; no fee or "weight loss" wording.
+and never for the demo tenant; Verita shows nothing on 2026-12-31 and the
+program on 2027-01-01, with every other employer off; no fee or "weight loss" wording.
 
 **Lookup / receipt end-to-end** — 29 assertions per portal file, run in
 headless Chromium against both a local HTTP server and `file://`:
