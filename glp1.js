@@ -1,8 +1,8 @@
 // GLP-1 Program: shared rules for the tenant pages (sidebar link) and glp1.html.
 //
 // Everything a group can vary comes from data/glp1-config.json (keyed by the
-// tenant slug, default off). The plan reimburses 100% of the cost of a GLP-1
-// medication, so the program shows no prices and has no member share.
+// tenant slug, default off). What a plan reimburses differs by group, so the
+// program never states an amount, a price or a member share.
 (function(root){
   'use strict';
 
@@ -15,8 +15,8 @@
   var SOURCE_LABELS = { lilly_direct: 'LillyDirect', novocare: 'NovoCare Pharmacy' };
   var CHANNELS = ['manufacturer_direct', 'regular_plan'];
 
-  // What the plan pays, said the same way everywhere on the page.
-  var REIMBURSE_TEXT = 'Your plan reimburses 100% of the cost of your GLP-1 medication.';
+  // How a member is paid back, said the same way everywhere on the page.
+  var REIMBURSE_TEXT = 'After you buy, submit your claim and Maverick reimburses you according to your plan.';
 
   // The GLP-1 medications bought from the manufacturer: names, forms and doses
   // only, no prices. One record per drug and form.
@@ -73,9 +73,13 @@
     return offeredIndications(g).length ? g : null;
   }
 
-  // "diabetes" / "diabetes or weight management" (and / Diabetes and ... forms)
+  // "diabetes" / "diabetes or weight management" (and / Diabetes and ... forms).
+  // The tenant pages say these medications are bought from the manufacturer, so
+  // an indication that stays on the regular plan is left out when another isn't.
   function scopeText(group, joiner, capital){
-    var words = offeredIndications(group).map(function(k){ return INDICATION_LABELS[k].toLowerCase(); });
+    var offered = offeredIndications(group);
+    var direct = offered.filter(function(k){ return group[k].channel === 'manufacturer_direct'; });
+    var words = (direct.length ? direct : offered).map(function(k){ return INDICATION_LABELS[k].toLowerCase(); });
     var s = words.join(' ' + (joiner || 'or') + ' ');
     return capital ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
@@ -92,13 +96,11 @@
     return offeredIndications(group).reduce(function(list, k){ return list.concat(drugsFor(group, k)); }, []);
   }
 
-  function money(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); }
-
   var GLP1 = {
     TEST_SLUG: TEST_SLUG, LEVELS: LEVELS, INDICATION_LABELS: INDICATION_LABELS, SOURCE_LABELS: SOURCE_LABELS,
     REIMBURSE_TEXT: REIMBURSE_TEXT, DRUGS: DRUGS,
     todayISO: todayISO, isISODate: isISODate, slugFromPath: slugFromPath, offeredIndications: offeredIndications,
-    liveGroup: liveGroup, scopeText: scopeText, drugsFor: drugsFor, allDrugsFor: allDrugsFor, money: money
+    liveGroup: liveGroup, scopeText: scopeText, drugsFor: drugsFor, allDrugsFor: allDrugsFor
   };
   root.GLP1 = GLP1;
   if(typeof module === 'object' && module.exports) module.exports = GLP1;

@@ -2,7 +2,7 @@
 // headless Chromium against the local HTTP server and file://.
 //   [data]       the config and the medication list are well formed and hold
 //                no price or cost-share field; there is no GLP-1 price file;
-//                no fee, "weight loss" or claim-form link anywhere in the GLP-1 files
+//                no percentage, reward or "weight loss" wording in the GLP-1 files
 //   [js]         glp1.js loads over HTTP and file://; prototype keys are never a group
 //   [code]       only the exact code 10606 (spaces around it allowed) opens the
 //                test tenant; every near miss is an ordinary miss
@@ -12,9 +12,9 @@
 //   [neutral]    off, unknown, future-dated and missing groups get the identical page
 //   [groups]     diabetes-only, LillyDirect-only and regular_plan groups
 //   [no prices]  no price list, price table or dollar amount; no reward wording;
-//                the plan reimburses 100% of the cost, said plainly
-//   [claim]      demo claim: attestation gates the preview, it reimburses what
-//                was paid, nothing is ever sent
+//                no percentage; the exact reimbursement wording
+//   [claim]      the claim button opens the shared form in a new tab for a real
+//                group, and is disabled with no link for the test tenant
 //   [rules]      eligibility self-check, jump button, contact, self-pay
 //   [phone]      the test banner and the section chips at 390 px
 //
@@ -27,7 +27,8 @@ const ROOT = new URL('../', import.meta.url);
 const TEST_SLUG = 'maverick-testing-environment';
 const CLAIM_FORM = 'https://su007.share-na2.hsforms.com/2JD5rjAvZQgywDqKeLq1GUQ';
 const TODAY = new Date('2026-12-16T12:00:00');
-const REIMBURSE = 'Your plan reimburses 100% of the cost of your GLP-1 medication.';
+const REIMBURSE = 'After you buy, submit your claim and Maverick reimburses you according to your plan.';
+const STEP3 = 'Maverick reviews your claim and reimburses on a weekly payment run via Tremendous or Check.';
 
 const text = (f) => readFile(new URL(f, ROOT), 'utf8');
 const config = JSON.parse(await text('data/glp1-config.json'));
@@ -71,7 +72,7 @@ const tenantSources = Object.fromEntries(await Promise.all([...REAL, TEST_SLUG].
 const weightLoss = Object.entries({ ...files, ...tenantSources, 'index.html': await text('index.html') }).filter(([, t]) => /weight[\s-]*loss/i.test(t)).map(([f]) => f);
 ok(weightLoss.length === 0, `no "weight loss" in any page or GLP-1 file${weightLoss.length ? ' — ' + weightLoss.join(', ') : ''}`);
 // Only documented, member-facing settings may live in the public config, so
-// no internal pricing term (and no cost share: the plan pays 100%) can slip in.
+// no internal pricing term (and no group's percentage) can slip in.
 const extraKeys = [];
 const allow = (obj, keys, where) => Object.keys(obj || {}).forEach((k) => { if (!keys.includes(k)) extraKeys.push(`${where}.${k}`); });
 for (const [slug, g] of Object.entries(config)) {
@@ -79,7 +80,12 @@ for (const [slug, g] of Object.entries(config)) {
   for (const k of ['diabetes', 'weight_management']) if (g[k]) allow(g[k], ['channel', 'sources', 'payment_method', 'fills_per_year', 'note'], `${slug}.${k}`);
 }
 ok(extraKeys.length === 0, `the config holds only the documented member-facing fields, no cost share${extraKeys.length ? ' — unexpected: ' + extraKeys.join(', ') : ''}`);
-ok(!/hsforms|hubspot|<form[\s>]/i.test(files['glp1.html']) && !/hsforms|hubspot/i.test(files['glp1.js']), 'glp1.html has no <form> and no claim-form link');
+const formLinks = files['glp1.html'].match(/https?:[^'"\s]*(hsforms|hubspot)[^'"\s]*/gi) || [];
+ok(formLinks.join() === CLAIM_FORM && !/<form[\s>]/i.test(files['glp1.html']) && !/hsforms|hubspot/i.test(files['glp1.js']), 'glp1.html has no <form> of its own and names the shared claim form exactly once');
+// CSS needs percentages; nothing else in these files does, comments included.
+const PERCENT = /\d\s*(%|&percnt;|&#37;|percent\b)/gi;
+const srcPercent = Object.entries(files).flatMap(([f, t]) => (t.replace(/<style>[\s\S]*?<\/style>/, '').match(PERCENT) || []).map((m) => `${f}: ${m}`));
+ok(srcPercent.length === 0, `no "100%" or any other percentage in glp1.html (styles aside), glp1.js or the config, comments included${srcPercent.length ? ' — ' + srcPercent.join(', ') : ''}`);
 const srcReward = Object.entries(files).flatMap(([f, t]) => (t.match(REWARD_WORDS) || []).map((m) => `${f}: ${m}`));
 ok(srcReward.length === 0, `no reward wording anywhere in glp1.html, glp1.js or the config, comments included${srcReward.length ? ' — ' + srcReward.join(', ') : ''}`);
 const srcPrice = Object.entries(files).flatMap(([f, t]) => (t.match(PRICE_WORDS) || []).map((m) => `${f}: ${m}`));
@@ -310,7 +316,7 @@ const coveredNames = (page) => page.$$eval('#coveredCards li strong', (s) => [..
 
   v = await glp1Page('zz-regular', { cfg: FAKE });
   s = await snapshot(v.page);
-  const parts = await v.page.evaluate(() => ({ info: !!document.querySelector('.g-card.g-info[data-indication="diabetes"]'), claim: !!document.getElementById('claimDemo'), order: !!document.getElementById('g-order'), jump: !!document.getElementById('gJump') }));
+  const parts = await v.page.evaluate(() => ({ info: !!document.querySelector('.g-card.g-info[data-indication="diabetes"]'), claim: !!document.getElementById('claimBtn'), order: !!document.getElementById('g-order'), jump: !!document.getElementById('gJump') }));
   ok(s.program && parts.info && !parts.claim && !parts.order && !parts.jump, 'a regular_plan indication shows the information card, with no ordering steps, claim flow or "How to order" button');
   ok(!/\$\d/.test(s.text) && s.text.includes(FAKE['zz-regular'].diabetes.note), 'the information card shows the group’s note and no dollar amount');
   await v.ctx.close();
@@ -319,12 +325,13 @@ const coveredNames = (page) => page.$$eval('#coveredCards li strong', (s) => [..
   const mixed = await v.page.evaluate(() => !!document.querySelector('.g-info[data-indication="diabetes"]'));
   const mNames = await coveredNames(v.page);
   ok(mixed && JSON.stringify(mNames) === JSON.stringify(['Zepbound']), `mixed group: diabetes on the regular plan, weight management from LillyDirect only (${mNames.join(', ')})`);
+  ok(G.scopeText(FAKE['zz-mixed'], 'or') === 'weight management' && G.scopeText(FAKE['zz-regular'], 'or') === 'diabetes', 'mixed group: the tenant page’s "bought from the manufacturer" cards name weight management only');
   await v.ctx.close();
 }
 
 // ---------------------------------------------------------------- [no prices]
 {
-  console.log('\n[no prices] no price list, no reward, 100% reimbursement');
+  console.log('\n[no prices] no price list, no percentage, no reward');
   const v = await glp1Page(TEST_SLUG);
   const { page } = v;
   for (const d of await page.$$('details.g-faq')) await d.evaluate((x) => { x.open = true; });
@@ -338,7 +345,7 @@ const coveredNames = (page) => page.$$eval('#coveredCards li strong', (s) => [..
   }));
   ok(st.priceBits.length === 0, `no price table, calculator, price list or refill-price section on the page${st.priceBits.length ? ' — found ' + st.priceBits.join(', ') : ''}`);
   ok(st.sections.join() === 'g-what,g-eligible,g-covered,g-order,g-paid,g-faq', `sections A–F: ${st.index.join(' · ')}`);
-  ok(!/\$\s?\d/.test(st.text), 'no dollar amount anywhere on the page before a claim is previewed');
+  ok(!/\$\s?\d/.test(st.text), 'no dollar amount anywhere on the page');
   const priceWords = st.text.match(PRICE_WORDS);
   ok(!priceWords, `no price-list wording${priceWords ? ' — found: ' + priceWords.join(', ') : ''}`);
   const reward = st.text.match(REWARD_WORDS);
@@ -348,68 +355,61 @@ const coveredNames = (page) => page.$$eval('#coveredCards li strong', (s) => [..
   const lead = await page.innerText('.g-lead');
   ok(lead.includes(REIMBURSE), `the hero says it: "${lead.trim()}"`);
   const what = await page.$$eval('#whatList li', (l) => l.map((x) => x.innerText));
-  ok(['Diabetes', 'Weight management'].every((k) => what.some((w) => w.startsWith(k + ':') && w.includes(REIMBURSE))), 'section A: diabetes and weight management each say the plan reimburses 100% of the cost');
+  ok(['Diabetes', 'Weight management'].every((k) => what.some((w) => w.startsWith(k + ':') && w.includes(REIMBURSE))), 'section A: diabetes and weight management each carry the reimbursement sentence');
   const cards = await page.$$eval('#coveredCards .g-card', (c) => c.map((x) => x.innerText));
-  ok(cards.length === 2 && cards.every((c) => c.includes(REIMBURSE)), 'section C: each covered card says the plan reimburses 100% of the cost');
-  ok(/reimburses 100% of the cost of your GLP-1 medication/.test(await page.innerText('#paidReimb .g-steps')), 'the get-paid steps say Maverick reimburses 100% of the cost');
-  ok(st.text.includes('How much does my plan pay?') && st.text.includes(REIMBURSE), 'the FAQ answers "How much does my plan pay?" with 100%');
+  ok(cards.length === 2 && cards.every((c) => c.includes(REIMBURSE)), 'section C: each covered card carries the reimbursement sentence');
+  const step3 = await page.$eval('#paidReimb .g-steps li:nth-child(3) > span', (s) => ({ title: s.querySelector('strong').textContent.replace(/’/g, "'"), body: s.lastChild.textContent }));
+  ok(step3.title === 'We review it and pay you back' && step3.body === STEP3, `step 3 is exact: "${step3.title}" / "${step3.body}"`);
+  const faq = Object.fromEntries(await page.$$eval('details.g-faq', (d) => d.map((x) => [x.querySelector('summary').textContent.replace(/’/g, "'"), x.querySelector('p').textContent.replace(/’/g, "'")])));
+  ok(!('How much does my plan pay?' in faq) && !/how much does my plan pay/i.test(st.html) && Object.keys(faq).length === 4, `the FAQ no longer asks "How much does my plan pay?" (${Object.keys(faq).length} questions left)`);
+  ok(faq['When will I be paid?'] === STEP3, '"When will I be paid?" uses the step 3 sentence');
+  ok(!/confirm this/.test(faq["Can I use my insurance at the manufacturer's checkout?"]), 'the insurance answer mentions no confirmation the form does not ask for');
+  const percent = (await page.evaluate(() => document.body.textContent.replace(document.querySelector('body > script:last-of-type').textContent, ''))).match(PERCENT);
+  ok(!percent && !/100\s*%/.test(st.text), `no "100%" or any other percentage on the page${percent ? ' — found: ' + percent.join(', ') : ''}`);
+  const twice = [...what, ...cards, lead].filter((l) => l.split(REIMBURSE).length > 2 || /pay you back/i.test(l));
+  ok(twice.length === 0, 'no line says how you are paid back twice');
   ok(!/minus your share|your share|cost share/i.test(st.text), 'no member share is mentioned anywhere');
   await v.ctx.close();
 }
 
 // ---------------------------------------------------------------- [claim]
+const claimState = (page) => page.evaluate(() => {
+  const b = document.getElementById('claimBtn');
+  return { n: document.querySelectorAll('#claimBtn').length, tag: b.tagName, text: b.innerText.replace(/\s+/g, ' ').trim(), href: b.getAttribute('href'), target: b.getAttribute('target'), rel: b.getAttribute('rel'), disabled: b.disabled === true,
+           formLinks: [...document.querySelectorAll('[href*="hsforms"],[action],form,iframe')].length, leftovers: document.querySelectorAll('#claimDemo, #paidReimb input, #paidReimb select').length };
+});
+const opensRealForm = (c) => c.n === 1 && c.tag === 'A' && c.href === CLAIM_FORM && c.target === '_blank' && c.rel === 'noopener noreferrer' && /^Submit a GLP-1 claim/.test(c.text) && !/demo/i.test(c.text) && c.formLinks === 1;
 {
-  console.log('\n[claim] the demo claim screen reimburses what was paid and never sends anything');
-  const v = await glp1Page(TEST_SLUG);
-  const { page } = v;
+  console.log('\n[claim] the claim button: the shared form for a real group, never for the test tenant');
+  const ticket = tenantSources[`${REAL[0]}.html`].match(/<a class="ticket" href="([^"]+)"/)[1];
+  ok(ticket === CLAIM_FORM, 'the Cost Plus ticket opens the same form');
+  let v = await glp1Page('zz-lilly', { cfg: FAKE });
+  let c = await claimState(v.page);
+  ok(opensRealForm(c), `a live group: "${c.text}" opens the shared form in a new tab, rel="${c.rel}"`);
+  // the click is answered here, so no request reaches the real form
+  await v.ctx.route((u) => u.hostname.endsWith('hsforms.com'), (r) => r.fulfill({ contentType: 'text/html', body: 'stub' }));
+  const [popup] = await Promise.all([v.ctx.waitForEvent('page'), v.page.click('#claimBtn')]);
+  await popup.waitForLoadState();
+  ok(popup.url() === CLAIM_FORM && await popup.evaluate(() => window.opener === null), 'clicking it opens the form, and the new tab has no handle on this page');
+  await v.ctx.close();
+
+  v = await glp1Page(TEST_SLUG);
+  c = await claimState(v.page);
+  ok(c.n === 1 && c.tag === 'BUTTON' && c.disabled && c.href === null && /Demo only/.test(c.text), `the test tenant: "${c.text}" is disabled`);
+  ok(c.formLinks === 0, 'the test tenant has no link to the real form anywhere on the page');
   const sent = [];
-  page.on('request', (rq) => sent.push(rq.method() + ' ' + rq.url()));
-  await page.fill('#cName', 'Pat Example');
-  await page.fill('#cEmail', 'pat@example.com');
-  await page.fill('#cMember', 'TEST-0001');
-  await page.fill('#cEmployer', 'Example Co');
-  await page.fill('#cOrder', 'ORDER-123');
-  await page.fill('#cDate', '2026-12-10');
-  const opts = await page.$$eval('#cDrug option', (o) => o.slice(1).map((x) => x.textContent));
-  ok(opts.length === G.DRUGS.length, `the medication menu lists every covered drug and form (${opts.length})`);
-  const zIdx = opts.findIndex((x) => x.startsWith('Zepbound'));
-  await page.selectOption('#cDrug', String(zIdx));
-  const doses = await page.$$eval('#cDose option', (o) => o.map((x) => x.textContent));
-  ok(JSON.stringify(doses) === JSON.stringify(G.DRUGS.find((r) => `${r.drug} · ${r.form}` === opts[zIdx]).doses), `the dose menu follows the medication (${doses.join(', ')})`);
-  await page.selectOption('#cDose', '10 mg');
-  await page.fill('#cPaid', '449');
-  ok(await page.isDisabled('#cPreview'), 'the preview stays off until the self-pay attestation is checked');
-  await page.check('#cAttest');
-  ok(await page.isEnabled('#cPreview'), 'checking the attestation turns the preview on');
-  await page.click('#cPreview');
-  let summary = (await page.innerText('#cSummary')).trim();
-  ok(summary === `You paid $449.00. ${REIMBURSE} We will reimburse $449.00.`, `summary: "${summary}"`);
-  await page.fill('#cPaid', '500');
-  ok(await page.isHidden('#cSummary'), 'editing a field clears the old summary');
-  await page.click('#cPreview');
-  summary = (await page.innerText('#cSummary')).trim();
-  ok(summary === `You paid $500.00. ${REIMBURSE} We will reimburse $500.00.`, 'any amount paid is reimbursed in full ($500.00 -> $500.00), with no price cap');
-  const dIdx = opts.findIndex((x) => x.startsWith('Mounjaro'));
-  await page.selectOption('#cDrug', String(dIdx));
-  await page.fill('#cPaid', '$1,049.50');
-  await page.click('#cPreview');
-  ok((await page.innerText('#cSummary')).trim() === `You paid $1049.50. ${REIMBURSE} We will reimburse $1049.50.`, 'a diabetes drug ("$1,049.50" typed) reimburses in full too: $1049.50');
-  ok(!/share|reward|estimate/i.test(await page.innerText('#claimDemo')), 'the claim screen mentions no share, reward or estimate');
-  const rejected = [];
-  for (const bad of ['0', '0.00', '-5', '-449.00', 'abc', '12abc', '4.4.9']) {
-    await page.fill('#cPaid', bad);
-    const s2 = await page.evaluate(() => ({ off: document.getElementById('cPreview').disabled, msg: !document.getElementById('cPaidMsg').hidden, inv: document.getElementById('cPaid').getAttribute('aria-invalid') }));
-    if (!(s2.off && s2.msg && s2.inv === 'true')) rejected.push(bad);
-  }
-  ok(rejected.length === 0 && /number above zero/.test(await page.textContent('#cPaidMsg')), `zero, negative and non-numbers are rejected with a plain message${rejected.length ? ' — accepted: ' + rejected.join(', ') : ''}`);
-  await page.fill('#cPaid', '$1,049.50');
-  ok(await page.isEnabled('#cPreview') && await page.isHidden('#cPaidMsg'), 'a normal amount ("$1,049.50") is accepted and the message clears');
-  ok(await page.isDisabled('#cSubmit') && /demo only, nothing is sent/i.test(await page.innerText('#cSubmit')), 'Submit is disabled and labelled "demo only, nothing is sent"');
-  ok(await page.isDisabled('#cReceipt') && await page.isDisabled('#cRx'), 'receipt and prescription uploads are disabled (no files collected)');
-  await page.press('#cPaid', 'Enter');
-  await page.locator('#cSubmit').click({ force: true });
-  await page.waitForTimeout(300);
-  ok(sent.length === 0 && (await page.$$('form')).length === 0, `no request leaves the page while filling, previewing or pressing Submit / Enter (${sent.length} sent)`);
+  v.ctx.on('page', (p) => sent.push('new tab ' + p.url()));
+  v.page.on('request', (rq) => sent.push(rq.url()));
+  await v.page.locator('#claimBtn').click({ force: true });
+  await v.page.waitForTimeout(300);
+  ok(sent.length === 0, `pressing the disabled button opens and sends nothing (${sent.length})`);
+  ok(c.leftovers === 0, 'the old demo claim screen is gone');
+  const paid = (await v.page.innerText('#paidReimb')).replace(/’/g, "'");
+  const asks = ['name, email, member ID, employer name, date of purchase, order number, one file upload and submission date', 'Upload one file', 'medication, dose and amount paid clearly visible', 'prescription-received confirmation'];
+  ok(asks.every((a) => paid.includes(a)), 'step 2 lists what the form asks for and what the one file must show');
+  ok(paid.includes("The form mentions your Cost Plus receipt. For a GLP-1 claim, use the date and order number from the manufacturer's receipt."), 'the note explains the form’s Cost Plus wording');
+  const all = (await v.page.evaluate(() => document.getElementById('gProgram').textContent)).replace(/’/g, "'");
+  ok(!/their own claim|separate from Cost Plus claims|don't use the Cost Plus claim form/i.test(all), 'nothing says GLP-1 has its own claim form');
   await v.ctx.close();
 }
 

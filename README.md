@@ -45,15 +45,17 @@ works opened directly via `file://`.
   gets the identical neutral "not offered by your plan" page.
 - `data/glp1-config.json` — per-group settings keyed by tenant slug. A slug
   that isn't listed is off; today only the demo tenant is on.
-- The plan reimburses 100% of the cost of a GLP-1 medication, so the
-  program shows no prices and there is no member share. There is no GLP-1
-  price file.
+- What the plan reimburses is different for every group, so the page never
+  states a percentage, a price or a member share: members are reimbursed
+  "according to your plan". There is no GLP-1 price file. Never put a group's
+  percentage in this repo; it is public.
 - `glp1.js` — the shared rules: the config checks and the list of GLP-1
   medications (names, forms and doses only, no prices) bought from the
   manufacturer. The tenant pages use it to show their "GLP-1 Program" link
   only when their group is live.
-- The claim screen on `glp1.html` is a demo. It sends nothing until the
-  claim intake is approved for prescriptions and receipts.
+- "Submit a GLP-1 claim" on `glp1.html` opens the same HubSpot claim form as
+  the Cost Plus ticket, in a new tab. For the demo tenant the button is
+  disabled, says "Demo only" and has no link to the real form.
 - The eligibility check asks about HDHP deductibles itself. The spec
   assumed an existing Cost Plus HDHP gate to reuse, but none exists in
   this site; this stands in for it pending confirmation.
@@ -83,9 +85,9 @@ config and the medication list hold no price or cost-share field; only the
 exact demo code opens the demo tenant; real tenants show no GLP-1 link or
 banner; off and unknown groups get the identical page; diabetes-only,
 single-manufacturer and regular-plan groups; no price list, no dollar
-amount and no reward wording on the page; the 100% reimbursement wording;
-the demo claim reimburses what was paid and never sends anything; no fee or
-"weight loss" wording.
+amount, no percentage and no reward wording on the page; the exact
+reimbursement wording; the claim button opens the shared form for a real group
+and never for the demo tenant; no fee or "weight loss" wording.
 
 **Lookup / receipt end-to-end** — 29 assertions per portal file, run in
 headless Chromium against both a local HTTP server and `file://`:
@@ -107,6 +109,6 @@ npx playwright install chromium   # only if Chromium isn't already in Playwright
 Run:
 
 ```sh
-npm test                    # all three suites, every portal file
+npm test                    # all four suites, every portal file
 npm test -- alkeme.html     # a single file
 ```

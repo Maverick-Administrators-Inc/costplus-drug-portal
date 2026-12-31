@@ -113,34 +113,12 @@
   .g-result strong{display:block;margin-bottom:4px;}
   .g-result ul{margin:6px 0 0;padding-left:18px;}
 
-  /* demo claim */
-  .g-claim{margin-top:34px;padding:26px 28px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);}
-  .g-claim h3{display:flex;align-items:center;gap:10px;}
-  .g-demo{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A1F1F;border:1px solid #7A1F1F;border-radius:3px;padding:2px 7px;}
-  .g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0;}
-  @media (max-width:640px){ .g-grid{grid-template-columns:1fr;} }
-  .g-field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px;}
-  .g-field input,.g-field select{width:100%;height:42px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:var(--paper);color:var(--text);}
-  .g-field input:focus,.g-field select:focus{outline:none;border-color:var(--glp);box-shadow:0 0 0 3px var(--glp-tint);background:#fff;}
-  .g-field input:disabled{background:#F1F3F8;color:var(--faint);}
-  .g-field .g-off-note{display:block;font-size:12px;color:var(--faint);margin-top:4px;}
-  .g-money{position:relative;}
-  .g-money span{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--faint);font-weight:600;}
-  .g-money input{padding-left:24px;font-family:var(--font-mono);}
-  .g-attest{display:flex;gap:10px;align-items:flex-start;max-width:720px;padding:14px 16px;margin:4px 0 6px;border:1px solid var(--line);border-left:4px solid var(--glp);border-radius:4px 10px 10px 4px;background:var(--glp-tint);font-size:14.5px;cursor:pointer;}
-  .g-attest input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--glp);}
+  /* claim button: opens the shared claim form */
   .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border:0;border-radius:12px;font-family:var(--font-ui);font-size:15px;font-weight:700;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(160deg,var(--glp) 0%, var(--glp-deep) 100%);box-shadow:0 8px 20px -8px rgba(19,78,74,.6);margin-top:14px;}
   .btn:disabled{cursor:not-allowed;background:#C9D0DC;color:#5B6880;box-shadow:none;}
   .g-jump{display:inline-flex;align-items:center;gap:8px;margin:22px 18px 0 0;padding:12px 20px;border-radius:12px;background:var(--glp-light);color:var(--ink-3);font-weight:700;font-size:15px;text-decoration:none;}
   @media (hover:hover){ .g-jump:hover{background:#A9DFD6;} }
-  .g-field-msg{margin:6px 0 0;font-size:13px;color:#B42318;font-weight:600;}
-  .g-field input[aria-invalid="true"]{border-color:#B42318;}
-  .g-summary{margin-top:16px;padding:18px 20px;border-radius:10px;background:var(--paper);border:1.5px solid var(--glp);font-size:17px;line-height:1.6;}
-  .g-summary strong{font-family:var(--font-mono);}
   .g-pending{margin:12px 0 0;font-size:12.5px;color:var(--muted);max-width:720px;}
-  .g-submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);}
-  .g-submit-row .btn{margin-top:0;}
-  .g-submit-row p{margin:0;font-size:13px;color:var(--muted);}
 
   details.g-faq{border-bottom:1px solid var(--line);max-width:760px;}
   details.g-faq:first-of-type{border-top:1px solid var(--line);}
@@ -187,7 +165,6 @@
     .g-hero{padding:40px 24px 34px;border-radius:16px;}
     .g-sec{padding:32px 22px 34px;}
     .g-off{padding:40px 24px;}
-    .g-claim{padding:20px 16px;}
   }
 </style>
 </head>
@@ -228,8 +205,8 @@
     <section class="g-hero" aria-labelledby="gTitle">
       <p class="eyebrow"><svg aria-hidden="true"><use href="#glp-pen"/></svg>Alkeme Rx Redirect &middot; Separate program</p>
       <h1 id="gTitle">GLP-1 Program</h1>
-      <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer as a self-pay patient. Your plan reimburses 100% of the cost of your GLP-1 medication.</p>
-      <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus, and they have their own claim. Use this page for GLP-1 medications. The Cost Plus drug lookup doesn&rsquo;t include them.</span></div>
+      <p class="g-lead">Buy your GLP-1 medication directly from the manufacturer as a self-pay patient. After you buy, submit your claim and Maverick reimburses you according to your plan.</p>
+      <div class="g-separate"><span><strong>This is separate from Cost Plus Drugs.</strong> GLP-1 medications are bought from the manufacturer, not on Cost Plus. Use this page for GLP-1 medications. The Cost Plus drug lookup doesn&rsquo;t include them.</span></div>
       <a class="g-jump" id="gJump" href="#g-order">How to order &darr;</a>
       <a class="g-back" id="gBack" href="index.html">&larr; Back to your member portal</a>
     </section>
@@ -276,40 +253,13 @@
       <div id="paidReimb">
         <ol class="g-steps">
           <li><span><strong>Buy as a self-pay patient</strong>Pay at the manufacturer&rsquo;s checkout with your own card.</span></li>
-          <li><span><strong>Submit a GLP-1 claim</strong>Include your name, email, member ID, employer, the drug and dose, the purchase date, the order number, the amount you paid, the manufacturer&rsquo;s order confirmation or receipt, and a copy of your prescription (or the manufacturer&rsquo;s prescription-received confirmation).</span></li>
-          <li><span><strong>We review it and pay you back</strong>Maverick reviews your claim and reimburses 100% of the cost of your GLP-1 medication in the weekly payment run: ACH direct deposit, check or Tremendous.</span></li>
+          <li><span><strong>Submit a GLP-1 claim</strong>Use the button below to open the claim form. It asks for your name, email, member ID, employer name, date of purchase, order number, one file upload and submission date. Upload one file with the manufacturer&rsquo;s order confirmation or receipt, with the medication, dose and amount paid clearly visible, plus a copy of your prescription or the manufacturer&rsquo;s prescription-received confirmation.</span></li>
+          <li><span><strong>We review it and pay you back</strong>Maverick reviews your claim and reimburses on a weekly payment run via Tremendous or Check.</span></li>
         </ol>
-        <p class="g-pending">GLP-1 claims are separate from Cost Plus claims. Please don&rsquo;t use the Cost Plus claim form for a GLP-1 medication.</p>
-
-        <!-- The real GLP-1 claim intake is pending PHI approval (prescriptions
-             and receipts are protected health information). Until then this
-             screen never submits anywhere, for any group: there is no form
-             element, no claim-form link and no network call, and the upload fields
-             stay disabled. -->
-        <div class="g-claim" id="claimDemo" role="group" aria-labelledby="claimTitle">
-          <h3 id="claimTitle">GLP-1 claim <span class="g-demo">Demo only</span></h3>
-          <p class="g-pending">A preview of the GLP-1 claim. Nothing you type is sent or saved, and no files are collected.</p>
-          <div class="g-grid">
-            <div class="g-field"><label for="cName">Full name</label><input id="cName" type="text" autocomplete="off" /></div>
-            <div class="g-field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="off" /></div>
-            <div class="g-field"><label for="cMember">Member ID</label><input id="cMember" type="text" autocomplete="off" /></div>
-            <div class="g-field"><label for="cEmployer">Employer</label><input id="cEmployer" type="text" autocomplete="off" /></div>
-            <div class="g-field"><label for="cDrug">Medication</label><select id="cDrug"></select></div>
-            <div class="g-field"><label for="cDose">Dose</label><select id="cDose"></select></div>
-            <div class="g-field"><label for="cDate">Purchase date</label><input id="cDate" type="date" autocomplete="off" /></div>
-            <div class="g-field"><label for="cOrder">Order number</label><input id="cOrder" type="text" autocomplete="off" /></div>
-            <div class="g-field"><label for="cPaid">Amount paid</label><div class="g-money"><span aria-hidden="true">$</span><input id="cPaid" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="cPaidMsg" /></div><p class="g-field-msg" id="cPaidMsg" role="alert" hidden>Enter the amount you paid as a number above zero, for example 449.00.</p></div>
-            <div class="g-field"><label for="cReceipt">Order confirmation or receipt</label><input id="cReceipt" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
-            <div class="g-field"><label for="cRx">Prescription (or prescription-received confirmation)</label><input id="cRx" type="file" disabled /><span class="g-off-note">Not collected in this demo</span></div>
-          </div>
-          <label class="g-attest"><input type="checkbox" id="cAttest" /><span>I bought this medication as a self-pay (cash) patient. I did not use insurance for this purchase.</span></label>
-          <button type="button" class="btn" id="cPreview" disabled>Preview my reimbursement</button>
-          <div class="g-summary" id="cSummary" aria-live="polite" hidden></div>
-          <div class="g-submit-row">
-            <button type="button" class="btn" id="cSubmit" disabled aria-disabled="true">Submit: demo only, nothing is sent</button>
-            <p>Claims can&rsquo;t be submitted here yet.</p>
-          </div>
-        </div>
+        <p class="g-pending">The form mentions your Cost Plus receipt. For a GLP-1 claim, use the date and order number from the manufacturer&rsquo;s receipt.</p>
+        <!-- Filled by renderClaimButton(): the shared claim form for a real
+             group, a disabled button with no link for the test tenant. -->
+        <div id="claimAction"></div>
       </div>
       <div class="g-cards" id="paidCard" hidden></div>
     </section>
@@ -317,11 +267,10 @@
     <section class="g-sec" id="g-faq" data-title="FAQ and contact">
       <p class="eyebrow"><span class="g-ix" data-ix></span>Questions</p>
       <h2>Common questions</h2>
-      <details class="g-faq"><summary>Is this the same as Cost Plus Drugs?</summary><p>No. Cost Plus Drugs is a separate program for generic medications. GLP-1 medications are bought directly from the manufacturer, and they have their own claim. Use this page for GLP-1 questions, not the Cost Plus drug lookup.</p></details>
-      <details class="g-faq"><summary>Can I use my insurance at the manufacturer&rsquo;s checkout?</summary><p>No. Buy as a self-pay (cash) patient. The manufacturer&rsquo;s self-pay price can&rsquo;t be combined with insurance, and you confirm this when you submit your claim.</p></details>
+      <details class="g-faq"><summary>Is this the same as Cost Plus Drugs?</summary><p>No. Cost Plus Drugs is a separate program for generic medications. GLP-1 medications are bought directly from the manufacturer. Use this page for GLP-1 questions, not the Cost Plus drug lookup.</p></details>
+      <details class="g-faq"><summary>Can I use my insurance at the manufacturer&rsquo;s checkout?</summary><p>No. Buy as a self-pay (cash) patient. The manufacturer&rsquo;s self-pay price can&rsquo;t be combined with insurance.</p></details>
       <details class="g-faq"><summary>Who can&rsquo;t use this program?</summary><p>Members covered by Medicare, Medicaid or TRICARE, because the manufacturers&rsquo; self-pay programs exclude them. Members on a high-deductible health plan can use it once they&rsquo;ve met their plan&rsquo;s deductible.</p></details>
-      <details class="g-faq"><summary>How much does my plan pay?</summary><p>Your plan reimburses 100% of the cost of your GLP-1 medication. You pay the manufacturer at checkout, then submit a GLP-1 claim and we pay you back.</p></details>
-      <details class="g-faq"><summary>When will I be paid?</summary><p>Maverick reviews each claim and pays in the weekly payment run, by ACH direct deposit, check or Tremendous.</p></details>
+      <details class="g-faq"><summary>When will I be paid?</summary><p>Maverick reviews your claim and reimburses on a weekly payment run via Tremendous or Check.</p></details>
       <p class="g-contact">Questions about the GLP-1 Program? Contact Maverick Administrators at <a href="mailto:RxRedirect@mavericktpa.com">RxRedirect@mavericktpa.com</a> or call (800) 341-9000.</p>
     </section>
   </div>
@@ -362,7 +311,9 @@
 
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function el(id){ return document.getElementById(id); }
-    var money = G.money;
+
+    // The claim form every program shares (the same one the Cost Plus ticket opens).
+    var CLAIM_FORM = 'https://su007.share-na2.hsforms.com/2JD5rjAvZQgywDqKeLq1GUQ';
 
     function render(group){
       var inds = G.offeredIndications(group);
@@ -379,11 +330,12 @@
       inds.forEach(function(k){
         var c = group[k];
         if(c.channel === 'regular_plan'){
-          what += '<li><strong>' + label(k) + ':</strong> stays on your regular pharmacy plan. ' + esc(regularNote(k)) + '</li>';
+          // the note already says it stays on the regular plan, and usually names the indication
+          var note = regularNote(k), named = note.indexOf(label(k)) === 0;
+          what += '<li>' + (named ? '' : '<strong>' + label(k) + ':</strong> ') + esc(note) + '</li>';
         } else {
           var srcs = (c.sources || []).map(function(s){ return G.SOURCE_LABELS[s]; }).filter(Boolean).join(' or ');
-          var pay = c.payment_method === 'reimbursement' ? 'You pay at checkout, then send us your receipt and we pay you back. ' : '';
-          what += '<li><strong>' + label(k) + ':</strong> buy from ' + esc(srcs) + '. ' + pay + esc(G.REIMBURSE_TEXT) +
+          what += '<li><strong>' + label(k) + ':</strong> buy from ' + esc(srcs) + '.' + (c.payment_method === 'reimbursement' ? ' ' + esc(G.REIMBURSE_TEXT) : '') +
                   (typeof c.fills_per_year === 'number' ? ' Up to ' + c.fills_per_year + ' fills a year.' : '') + '</li>';
         }
       });
@@ -396,7 +348,7 @@
           cards += '<div class="g-card g-info" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Regular pharmacy plan</span></h3><p>' + esc(regularNote(k)) + '</p></div>';
           return;
         }
-        cards += '<div class="g-card" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Buy from the manufacturer</span></h3><p>' + esc(G.REIMBURSE_TEXT) + '</p><ul>' +
+        cards += '<div class="g-card" data-indication="' + k + '"><h3>' + label(k) + ' <span class="g-tag">Buy from the manufacturer</span></h3>' + (group[k].payment_method === 'reimbursement' ? '<p>' + esc(G.REIMBURSE_TEXT) + '</p>' : '') + '<ul>' +
           G.drugsFor(group, k).map(function(r){ return '<li><strong>' + esc(r.drug) + '</strong> <span class="g-gen">(' + esc(r.generic) + ')</span>: ' + esc(r.form) + ', from ' + esc(G.SOURCE_LABELS[r.source]) + '</li>'; }).join('') +
           '</ul></div>';
       });
@@ -407,7 +359,7 @@
       if(!records.length){ ['g-order', 'g-paid'].forEach(function(id){ el(id).remove(); }); el('gJump').remove(); }
       else {
         renderOrder(records);
-        renderPaid(group, direct, records);
+        renderPaid(group, direct);
       }
 
       // letter the remaining sections A, B, C… and build the index
@@ -443,53 +395,24 @@
     }
 
     // E. get paid: Path A (reimbursement) only; Path B isn't built yet
-    function renderPaid(group, direct, records){
+    function renderPaid(group, direct){
       var reimb = direct.filter(function(k){ return group[k].payment_method === 'reimbursement'; });
       var card = direct.filter(function(k){ return group[k].payment_method !== 'reimbursement'; });
       if(card.length){
         el('paidCard').hidden = false;
         el('paidCard').innerHTML = card.map(function(k){
-          return '<div class="g-card" data-indication="' + k + '"><h3>' + G.INDICATION_LABELS[k] + '</h3><p>Your plan pays 100% of the cost of your GLP-1 medication with a pre-funded card instead of paying you back. That option isn&rsquo;t available online yet. Please contact Maverick Administrators to get started.</p></div>';
+          return '<div class="g-card" data-indication="' + k + '"><h3>' + G.INDICATION_LABELS[k] + '</h3><p>Your plan pays for your GLP-1 medication with a pre-funded card instead of paying you back. That option isn&rsquo;t available online yet. Please contact Maverick Administrators to get started.</p></div>';
         }).join('');
       }
       if(!reimb.length){ el('paidReimb').remove(); return; }
-      wireClaim(records.filter(function(r){ return reimb.indexOf(r.indication_key) !== -1; }));
+      renderClaimButton();
     }
 
-    function wireClaim(recs){
-      var cDrug = el('cDrug'), cDose = el('cDose'), cPaid = el('cPaid'), cAttest = el('cAttest'), cPreview = el('cPreview'), cSummary = el('cSummary');
-      cDrug.innerHTML = '<option value="">Choose…</option>' + recs.map(function(r, i){ return '<option value="' + i + '">' + esc(r.drug + ' · ' + r.form) + '</option>'; }).join('');
-      function rec(){ return cDrug.value === '' ? null : recs[+cDrug.value]; }
-      function fillDoses(){
-        var r = rec();
-        cDose.innerHTML = r ? r.doses.map(function(d){ return '<option>' + esc(d) + '</option>'; }).join('') : '<option value="">Choose a medication first</option>';
-      }
-      // a plain positive amount ("449", "449.00", "$1,049.50"); zero, negative
-      // or anything that isn't a number is rejected with a message
-      function paid(){
-        var raw = String(cPaid.value).trim().replace(/^\$\s*/, '').replace(/,/g, '');
-        if(!/^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(raw)) return null;
-        var v = +raw;
-        return v > 0 ? Math.round(v * 100) / 100 : null;
-      }
-      function update(){
-        cSummary.hidden = true;
-        var bad = cPaid.value.trim() !== '' && paid() === null;
-        el('cPaidMsg').hidden = !bad;
-        if(bad) cPaid.setAttribute('aria-invalid', 'true'); else cPaid.removeAttribute('aria-invalid');
-        cPreview.disabled = !(rec() && cDose.value && paid() !== null && cAttest.checked);
-      }
-      fillDoses();
-      cDrug.addEventListener('change', function(){ fillDoses(); update(); });
-      [cDose, cPaid, cAttest].forEach(function(x){ x.addEventListener('input', update); x.addEventListener('change', update); });
-      // 100% reimbursement: the member gets back exactly what they paid
-      cPreview.addEventListener('click', function(){
-        if(!rec() || cPreview.disabled) return;
-        var amount = money(paid());
-        cSummary.innerHTML = 'You paid <strong>' + amount + '</strong>. ' + esc(G.REIMBURSE_TEXT) + ' We will reimburse <strong>' + amount + '</strong>.';
-        cSummary.hidden = false;
-      });
-      update();
+    // The test tenant never gets a link to the real form.
+    function renderClaimButton(){
+      el('claimAction').innerHTML = slug === G.TEST_SLUG
+        ? '<button type="button" class="btn" id="claimBtn" disabled>Submit a GLP-1 claim (Demo only)</button>'
+        : '<a class="btn" id="claimBtn" href="' + esc(CLAIM_FORM) + '" target="_blank" rel="noopener noreferrer">Submit a GLP-1 claim <span aria-hidden="true">&#8599;</span></a>';
     }
 
     // B. eligibility self-check
